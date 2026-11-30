@@ -64,7 +64,7 @@ Ghi tiến độ thường xuyên (sau mỗi khúc cặp đọc xong), không đ
 Cấu trúc nộp hiện tại (từ hvalign 0.3.1; từ 27/11 cả 14 thư mục nằm chung trong `Nop_bai/`, khóa `thu_muc_nop` trong `config/project.yaml`):
 
 ```
-Nop_bai/report.pdf   báo cáo tổng quát (Docs/bao_cao_tong_quat/tao_report.py; yêu cầu của giảng viên 30/11)
+Nop_bai/report.pdf   báo cáo ngắn (< 5 trang, 6 mục theo thông báo nộp bài GK 30/11; Docs/bao_cao_tong_quat/tao_report.py)
 Nop_bai/CV02_HCB_xx/
 ├── 01_nguon/        dữ liệu đã tải/crawl (.pdf = bản in trang nguồn để đối chiếu, không phải scan)
 ├── 03_text_sach/    CHỈ có han.txt, viet.txt do hvalign sinh ra
@@ -154,6 +154,6 @@ python -m pytest -q                         # kiểm thử
 python -m hvalign app                       # app web cục bộ (cổng 8765)
 ```
 
-Sau khi ghi bản nộp: `python Docs/bao_cao_tong_quat/tao_report.py` để dựng lại `Nop_bai/report.pdf` (số liệu đọc từ `Nop_bai/`, in bằng Edge headless; tệp PDF không giống từng byte giữa các lần in, so `report.html`).
+Sau khi ghi bản nộp: `python Docs/bao_cao_tong_quat/tao_report.py` để dựng lại `Nop_bai/report.pdf` (số liệu đọc từ `Nop_bai/` và `work/`, in bằng Edge headless; tệp PDF không giống từng byte giữa các lần in, so `report.html`). Rồi `python Docs/bao_cao_tong_quat/dong_goi.py` để đóng gói `CV02_24122035_24122051_24122039_24122030.zip` (thông báo nộp bài 30/11: `Mãđềtài_MSV1_MSV2_MSV3_MSV4.zip`, MSV1 = nhóm trưởng; theo bảng đăng ký: Huy (nhóm trưởng), Tài, Kiên, Đăng; zip ở `Lab/GK`, không commit; nhóm trưởng tự nộp lên Drive).
 
 Ghi bản nộp vào repo: dùng `app.build_zip` rồi giải nén chỉ `04_dong_hang` và `bao_cao.md` vào `Nop_bai/CV02_<MA>/` (`GK_tam/deliver_all.py` ghi theo `Project.deliver_root`), hoặc chạy `run --ban-giao` (chỉ ghi `04_dong_hang`).

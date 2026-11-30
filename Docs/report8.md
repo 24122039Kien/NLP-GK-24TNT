@@ -42,6 +42,12 @@ Lý do cho mọi quyết định còn hiệu lực: tệp khúc HCB_01 (17) và 
 
 Dựng bằng `python Docs/bao_cao_tong_quat/tao_report.py` (số liệu đọc từ `Nop_bai/`, manifest, `phan_cong.tsv`; in PDF bằng Edge headless). Đầu báo cáo ghi họ tên và MSSV các thành viên, xếp theo MSSV tăng dần (biến `THANH_VIEN`). Ba trang: kết quả (theo người, theo tác phẩm), tóm tắt pipeline, sửa nguồn và hiệu đính (trả lời nhận xét 2), kiểm tra chất lượng, hạn chế, cấu trúc bài nộp.
 
+## D2. Theo thông báo nộp bài GK (30/11)
+
+- **`report.pdf` viết lại theo 6 mục bắt buộc** (4 trang, < 5): 1. Giới thiệu (mục tiêu, bài toán, phạm vi, kết quả mong đợi); 2. Dữ liệu và công cụ (157 tệp văn bản số + 80 PDF bản in, nguồn, hvalign/PyYAML/pytest, thuật toán Gale–Church + mốc, không dùng mô hình học máy); 3. Quy trình; 4. Kết quả (số cặp theo người và tác phẩm, số dòng, kiểu ghép, sản phẩm, 5 ví dụ trích từ TSV); 5. Đánh giá và thảo luận (cách đánh giá, tỷ lệ cặp máy dóng phải sửa, bảng vấn đề – nguyên nhân – cách xử lý); 6. Kết luận, hạn chế, hướng phát triển. Họ tên và MSSV xếp theo MSSV tăng dần, ghi rõ Huy là nhóm trưởng.
+- **Tỷ lệ lỗi của máy** (cặp máy dóng phải sửa khi đọc toàn bộ / cặp máy dóng): 634/11.818 = 5,4%; trừ HCB_14 là 0,7%; HCB_14 là 60,3% (máy trượt ranh giới câu do Thực lục dùng 。 cả ở chỗ ngắt nhỏ).
+- **Tệp nộp**: `CV02_24122035_24122051_24122039_24122030.zip` (theo bảng đăng ký nhóm: Huy – nhóm trưởng, Tài, Kiên, Đăng), dựng bằng `Docs/bao_cao_tong_quat/dong_goi.py`: 308 tệp, 30 MB, khớp từng byte với `Nop_bai/`; giải nén bằng Windows (Expand-Archive) đúng tên tiếng Việt và chữ Hán; đường dẫn dài nhất trong zip 144 ký tự.
+
 ## E. Kiểm chứng
 
 - 14/14 kiểm định ĐẠT; truy vết **11.778/11.778** vế Hán và Việt lấy nguyên từ `03_text_sach`, 0 đoạn text sạch bị bỏ ngoài TSV (kiểm thêm bằng script độc lập `GK_tam/trace_check.py`, `gap_check.py`).

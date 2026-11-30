@@ -478,7 +478,9 @@ python -m hvalign run --work HCB_xx --ban-giao
 
 Cả hai cách đều áp quyết định hiệu đính, rồi ghi `<MA>_parallel.tsv` và `.xlsx` vào `Nop_bai/CV02_<MA>/04_dong_hang/` (thư mục nộp), và kiểm định ngay tại đó. Báo cáo nộp lấy số liệu từ `work/<MA>/bao_cao.md`.
 
-**Báo cáo tổng quát** `Nop_bai/report.pdf` (theo yêu cầu của giảng viên 30/11): sau khi đã ghi bản nộp của cả 14 tác phẩm, chạy `python Docs/bao_cao_tong_quat/tao_report.py`. Script đọc số liệu từ `Nop_bai/`, ghi `Docs/bao_cao_tong_quat/report.html` rồi in ra PDF bằng Microsoft Edge (headless).
+**Báo cáo tổng quát** `Nop_bai/report.pdf` (theo yêu cầu của giảng viên 30/11): sau khi đã ghi bản nộp của cả 14 tác phẩm, chạy `python Docs/bao_cao_tong_quat/tao_report.py`. Script đọc số liệu từ `Nop_bai/` (số cặp máy dóng đọc từ `work/`), ghi `Docs/bao_cao_tong_quat/report.html` rồi in ra PDF bằng Microsoft Edge (headless). Báo cáo theo 6 mục của thông báo nộp bài GK (Giới thiệu; Dữ liệu và công cụ; Quy trình; Kết quả; Đánh giá và thảo luận; Kết luận), dưới 5 trang.
+
+**Đóng gói nộp bài**: `python Docs/bao_cao_tong_quat/dong_goi.py` ghi `CV02_24122035_24122051_24122039_24122030.zip` ở `Lab/GK` (tên theo thông báo: mã đề tài, MSSV nhóm trưởng, rồi MSSV các thành viên theo bảng đăng ký nhóm: Huy (nhóm trưởng), Tài, Kiên, Đăng), trong đó là đúng nội dung `Nop_bai/`; script đọc lại và so từng byte.
 
 ---
 

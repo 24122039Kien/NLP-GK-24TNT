@@ -15,7 +15,7 @@ Cập nhật lần cuối: 2026-11-30. Kế hoạch và quy trình: `CLAUDE.md`,
 
 ## Đang làm
 
-Không có việc dở. **Sửa theo nhận xét của giảng viên 30/11 đã XONG** (report8), đã commit và push.
+Không có việc dở. **Sửa theo nhận xét của giảng viên 30/11 đã XONG** (report8), đã commit và push 52e1e2f. **Theo thông báo nộp bài GK (30/11)**: `report.pdf` viết lại theo 6 mục, đóng gói `CV02_24122035_24122051_24122039_24122030.zip` (report8 mục D2); hạn nộp 23h59 30/11, nhóm trưởng nộp lên Drive.
 
 Nhận xét: (1) HCB_12 `viet.txt` thiếu chữ so với cặp 1; (2) HCB_01 "sửa chữ 74" không rõ, không truy vết, không nên tự sửa nguồn; (3) cần báo cáo tổng quát `Nop_bai/report.pdf`. Người dùng chọn hướng (a): được sửa lỗi bản số hóa nhưng chỉ ở Bước 5 và có truy vết trong bài nộp. Chi tiết: report8; tác phẩm: mục "Cập nhật 30/11" trong HCB_01/11/12/13/14.md.
 

@@ -1,74 +1,104 @@
-<!doctype html><html lang='vi'><head><meta charset='utf-8'><title>Báo cáo tổng quát CV02</title><style>
-@page { size: A4; margin: 16mm 15mm 15mm 15mm; }
-body { font-family: "Times New Roman", "MingLiU", "Microsoft JhengHei", serif; font-size: 11pt; line-height: 1.38;
+<!doctype html><html lang='vi'><head><meta charset='utf-8'><title>Báo cáo đồ án GK – CV02</title><style>
+@page { size: A4; margin: 15mm 15mm 14mm 15mm; }
+body { font-family: "Times New Roman", "MingLiU", "Microsoft JhengHei", serif; font-size: 11pt; line-height: 1.36;
        color: #111; }
-h1 { font-size: 16pt; text-align: center; margin: 0 0 2pt; }
-.sub { text-align: center; margin: 0 0 10pt; font-size: 10.5pt; }
-h2 { font-size: 12.5pt; margin: 12pt 0 4pt; border-bottom: 1px solid #999; padding-bottom: 1pt; }
+h1 { font-size: 15.5pt; text-align: center; margin: 0 0 3pt; }
+.sub { text-align: center; margin: 0 0 3pt; font-size: 10.5pt; }
+h2 { font-size: 12.5pt; margin: 11pt 0 3pt; border-bottom: 1px solid #999; padding-bottom: 1pt; }
+h3 { font-size: 11pt; margin: 6pt 0 2pt; }
 p { margin: 3pt 0; text-align: justify; }
-ul, ol { margin: 3pt 0 3pt 18pt; padding: 0; }
-li { margin: 1.5pt 0; }
-table { border-collapse: collapse; width: 100%; margin: 5pt 0; font-size: 9.8pt; page-break-inside: auto; }
-th, td { border: 1px solid #888; padding: 2pt 4pt; vertical-align: top; }
+ul, ol { margin: 2pt 0 3pt 18pt; padding: 0; }
+li { margin: 1.5pt 0; text-align: justify; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0; font-size: 9.6pt; page-break-inside: auto; }
+th, td { border: 1px solid #888; padding: 1.5pt 4pt; vertical-align: top; }
 th { background: #eee; }
-td.n { text-align: right; white-space: nowrap; }
+td.n, th.n { text-align: right; white-space: nowrap; }
 tr { page-break-inside: avoid; }
-.box { border: 1px solid #888; background: #f6f6f6; padding: 4pt 7pt; margin: 5pt 0; }
-code { font-family: Consolas, monospace; font-size: 9.5pt; }
+.box { border: 1px solid #888; background: #f6f6f6; padding: 3pt 7pt; margin: 4pt 0; }
+.flow { text-align: center; font-size: 10pt; margin: 4pt 0; }
+code { font-family: Consolas, monospace; font-size: 9.3pt; }
 .note { font-size: 9.5pt; color: #333; }
 </style></head><body>
-<h1>BÁO CÁO TỔNG QUÁT – DÓNG HÀNG HÁN–VIỆT, ĐỀ TÀI CV02</h1>
-<p class='sub'>Thành viên: <span style='white-space:nowrap'>Phạm Hoàng Hải Đăng (24122030)</span>, <span style='white-space:nowrap'>Phan Nguyễn Gia Huy (24122035)</span>, <span style='white-space:nowrap'>Nguyễn Đỗ Bảo Kiên (24122039)</span>, <span style='white-space:nowrap'>Nguyễn Đức Tài (24122051)</span></p>
-<p class='sub'>14 tác phẩm HCB_01 → HCB_14 · công cụ <code>hvalign 0.4.0</code> (nhóm tự viết, Python)</p>
-<h2>1. Kết quả</h2>
-<p>Tổng cộng <b>11.778 cặp</b> Hán–Việt (yêu cầu tối thiểu 8.000 cặp cho nhóm, 2.000 cặp mỗi người). Mỗi tác phẩm nộp một thư mục <code>CV02_HCB_xx</code> theo Guideline mục 2: <code>.tsv</code> và <code>.xlsx</code> (sheet <code>DONG_HANG</code>, cột <code>Hán</code>/<code>Việt</code>) có nội dung giống nhau, kèm văn bản sạch, dữ liệu nguồn và báo cáo riêng <code>bao_cao.md</code>.</p>
-<table><tr><th>Thành viên</th><th>Đăng</th><th>Huy</th><th>Kiên</th><th>Tài</th><th>Cả nhóm</th></tr>
-<tr><td>Số cặp</td><td class='n'>2.663</td><td class='n'>3.502</td><td class='n'>3.464</td><td class='n'>2.149</td><td class='n'><b>11.778</b></td></tr></table>
-<table><tr><th>Mã</th><th>Tác phẩm</th><th>Thành viên</th><th>Số cặp</th><th>Sửa nguồn<br>(Bước 5)</th><th>Hiệu đính<br>(quyết định)</th></tr>
-<tr><td>HCB_01</td><td>續資治通鑑 卷1–20 – Tục tư trị thông giám, quyển 1–20</td><td>Đăng, Huy, Kiên, Tài</td><td class='n'>8.093</td><td class='n'>32</td><td class='n'>45</td></tr>
-<tr><td>HCB_02</td><td>平安南詔 – Bình An Nam chiếu</td><td>Tài</td><td class='n'>49</td><td class='n'></td><td class='n'></td></tr>
-<tr><td>HCB_03</td><td>東都事略 卷130 附錄八 交趾 – Đông Đô sự lược, quyển 130, Giao Chỉ</td><td>Huy</td><td class='n'>59</td><td class='n'></td><td class='n'>2</td></tr>
-<tr><td>HCB_04</td><td>諫伐南越書 – Gián phạt Nam Việt thư</td><td>Kiên</td><td class='n'>68</td><td class='n'></td><td class='n'></td></tr>
-<tr><td>HCB_05</td><td>交州記 – Giao Châu ký</td><td>Kiên</td><td class='n'>68</td><td class='n'></td><td class='n'>2</td></tr>
-<tr><td>HCB_06</td><td>漢書 卷28 地理志 – Hán thư, Địa lý chí</td><td>Huy</td><td class='n'>454</td><td class='n'></td><td class='n'></td></tr>
-<tr><td>HCB_07</td><td>漢書 卷95 – Hán thư, quyển 95</td><td>Kiên</td><td class='n'>411</td><td class='n'></td><td class='n'></td></tr>
-<tr><td>HCB_08</td><td>後漢書 卷24 馬援列傳 – Hậu Hán thư, Mã Viện liệt truyện</td><td>Huy</td><td class='n'>481</td><td class='n'></td><td class='n'>3</td></tr>
-<tr><td>HCB_09</td><td>後漢書 卷76 循吏列傳 – Hậu Hán thư, Tuần lại liệt truyện</td><td>Huy</td><td class='n'>159</td><td class='n'></td><td class='n'></td></tr>
-<tr><td>HCB_10</td><td>後漢書 卷81 獨行列傳 – Hậu Hán thư, Độc hành liệt truyện</td><td>Đăng</td><td class='n'>38</td><td class='n'></td><td class='n'></td></tr>
-<tr><td>HCB_11</td><td>後漢書 卷86 – Hậu Hán thư, quyển 86</td><td>Kiên</td><td class='n'>499</td><td class='n'>8</td><td class='n'>22</td></tr>
-<tr><td>HCB_12</td><td>史記 卷113 南越列傳 – Sử ký, Nam Việt liệt truyện</td><td>Tài</td><td class='n'>149</td><td class='n'>3</td><td class='n'></td></tr>
-<tr><td>HCB_13</td><td>宋史 卷488（交趾） – Tống sử, quyển 488 (Giao Chỉ)</td><td>Kiên</td><td class='n'>338</td><td class='n'>1</td><td class='n'>2</td></tr>
-<tr><td>HCB_14</td><td>清實錄 高宗純皇帝實錄 – Thanh thực lục (Cao Tông)</td><td>Đăng, Huy, Kiên, Tài</td><td class='n'>912</td><td class='n'>2</td><td class='n'>565</td></tr>
-<tr><th colspan='3'>Tổng</th><th class='n'>11.778</th><th class='n'>46</th><th class='n'>641</th></tr></table>
-<h2>2. Tóm tắt pipeline</h2><ol>
-<li><b>Thu thập nguồn</b> (Guideline bước 1–3): bản Hán từ sillok.history.go.kr, zh.wikisource.org, bản Việt từ vi.wikisource.org. Mỗi tệp ghi vào manifest (URL, revid, SHA-256, ngày tải) và giữ nguyên trong <code>01_nguon</code>. Nguồn là text số (wikitext/HTML/txt), <b>không phải ảnh hay PDF scan nên không OCR</b> và không có <code>02_ocr_tho</code>.</li>
-<li><b>Trích xuất</b> (bước 4): tự nhận dạng định dạng, đọc wikitext/HTML/txt về một dạng khối có mã truy vết (quyển/mục/đoạn).</li>
-<li><b>Làm sạch</b> (bước 5): luật tự động R01–R13 (bỏ chú thích &lt;ref&gt;, chú nhỏ, chữ Hán xen trong bản Việt, năm dương lịch chú thêm, dòng tiêu đề, phần chỉ một bản có…). Lỗi của bản số hóa không sửa được bằng luật chung thì người khai báo từng chỗ (R14 sửa chữ, R15 nối dòng), có truy vết (mục 3). Kết quả: <code>03_text_sach/han.txt</code>, <code>viet.txt</code>.</li>
-<li><b>Tách câu</b> (bước 6): bên Hán theo 。！？；, bên Việt theo . ? ! ; kèm xử lý ngoặc kép, viết tắt; tách mịn rồi để bước dóng gộp lại.</li>
-<li><b>Dóng hàng</b> (bước 7): ba tầng mục → đoạn → câu; chi phí độ dài Gale–Church kết hợp mốc can chi và tên riêng Hán Việt; cho phép 1–1, 1–n, n–1, n–m; cặp nghi ngờ được gắn cờ.</li>
-<li><b>Hiệu đính – human in the loop</b>: cả nhóm <b>đọc đối chiếu mọi cặp</b> của 14 tác phẩm (6 đợt). Người chỉ <b>chia lại ranh giới, gộp cặp, bỏ cặp hoặc xác nhận có ghi chú</b>; không thêm, bớt hay đổi chữ. Mỗi quyết định có lý do.</li>
-<li><b>Xuất và kiểm định</b>: TSV (UTF-8, LF, đúng 1 tab), XLSX giống TSV; kiểm truy vết, sinh <code>bao_cao.md</code>. Chạy lại chương trình từ <code>01_nguon</code> cho ra đúng từng byte.</li></ol>
-<h2>3. Sửa nguồn và hiệu đính – truy vết đầy đủ</h2>
-<p>Vì nguồn không qua OCR, nhóm <b>không sửa lỗi nhận dạng</b>. Có hai loại can thiệp, tách bạch:</p><ul>
-<li><b>Sửa nguồn ở bước 5 – 46 chỗ</b>: lỗi có sẵn trong bản số hóa trên Wikisource: chữ vùng riêng (PUA) và chữ bị tách bộ thủ (鹿阝 → 鄜), rác của bộ chuyển phồn–giản (乙太 → 以太), mã lỗi chữ ([BD77]錢 → 倓錢, khôi phục theo văn bản chuẩn và lời dịch), dấu hoặc chữ lặp, đoạn chép trùng, lời dịch chú nhỏ hay chữ Hán bản Việt để sót, nhãn bị tách thành dòng tiêu đề (太史公曰). Mỗi chỗ ghi <i>chữ trước → chữ sau, lý do</i>. Tệp trong <code>01_nguon</code> giữ nguyên.</li>
-<li><b>Hiệu đính – 641 quyết định</b>: chia lại ranh giới 582, bỏ cặp thừa sau khi chia lại ranh giới 22, xác nhận đúng 19, gộp với cặp ngay sau 18. Mỗi quyết định ghi <i>chữ máy dóng → chữ sau hiệu đính, lý do</i>.</li></ul>
-<div class='box'><b>Xem ở đâu.</b> Trong tệp <code>.xlsx</code> của mỗi tác phẩm: sheet <code>SUA_NGUON</code> (từng chỗ sửa nguồn), <code>HIEU_DINH</code> (từng quyết định), <code>KHONG_DONG</code> (phần text sạch không vào TSV, nếu có), cột <i>Hiệu đính / Lý do hiệu đính</i> của <code>TRUY_VET</code>; tóm tắt ở mục 4 của <code>bao_cao.md</code>.<br><b>Bảo đảm.</b> Kiểm định tự động so từng vế của TSV với <code>03_text_sach</code>: <b>mọi vế Hán và Việt của cả 11.778 cặp là đoạn liên tục của văn bản sạch, đúng thứ tự, và không đoạn văn bản sạch nào bị bỏ ngoài TSV</b>. Nghĩa là TSV chỉ là văn bản sạch được chia cặp; mọi thay đổi chữ đều nằm ở bước 5 và có ghi lại.</div>
-<p class='note'>Bản nộp trước gộp hai loại này dưới nhãn “Hiệu đính: sửa chữ” (HCB_01: 74) và ghi chú chỉ nằm trong repo. Bản này tách nhãn (phần lớn là chia lại ranh giới, không đổi chữ), đưa mọi chỗ sửa chữ lên bước 5 và đưa toàn bộ truy vết vào bài nộp. HCB_12: nhãn “Nam Việt Vương” và 太史公曰, 索隱述贊 trước đây chỉ thêm ở TSV; nay nằm sẵn trong <code>03_text_sach</code>.</p>
-<h2>4. Kiểm tra chất lượng</h2><ul>
-<li><b>Đọc toàn bộ</b>: mọi cặp của 14 tác phẩm được đọc đối chiếu Hán ↔ Việt (vượt yêu cầu chấm mẫu của Guideline mục 8); lỗi hệ thống sửa tận gốc bằng cấu hình, lỗi lẻ sửa bằng quyết định hiệu đính.</li>
-<li><b>Kiểm định định dạng</b>: 14/14 đạt (đúng 1 tab mỗi dòng, không vế rỗng, không BOM/CR, XLSX khớp TSV, không ô gộp, không công thức).</li>
-<li><b>Truy vết</b>: 100% vế lấy nguyên từ văn bản sạch (mục 3); nguồn khớp SHA-256 với manifest.</li>
-<li><b>Tái lập</b>: chạy lại từ đầu trên bản sao sạch của repo cho cùng kết quả (dấu vân tay TSV <code>2ad6dd112d611998</code>).</li>
-<li><b>Phạm vi</b> (theo trả lời của giảng viên 16/11): chỉ dóng phần có song ngữ; HCB_11 là bản dịch rút gọn nên <code>.xlsx</code> có cột <i>Ghi chú</i> nêu phần bị lược.</li></ul>
-<h2>5. Hạn chế còn lại</h2><ul>
-<li>HCB_01: 4 chữ của nguồn không xác định được chữ gốc (3 chữ vùng riêng PUA, 1 chữ ghép 钅屈); giữ nguyên như nguồn, có ghi chú (sheet <code>HIEU_DINH</code>), không đoán.</li>
-<li>HCB_13: 2 chữ ngoài bảng mã được cả bản Hán lẫn bản Việt ghi dạng ghép [犭+朋], [巾+雇]; giữ nguyên.</li>
-<li>HCB_10: bản Hán duy nhất trên zh.wikisource là chữ giản thể; không chuyển phồn thể bằng máy để tránh sinh lỗi chữ.</li>
-<li>Lỗi dịch của người dịch (ví dụ HCB_14: 省河 dịch thành “tỉnh Hà Nội”) được ghi chú, không sửa lời dịch.</li></ul>
-<h2>6. Cấu trúc bài nộp</h2>
-<p style='text-align:left'><code>report.pdf</code> (báo cáo này) và 14 thư mục <code>CV02_HCB_xx/</code>, mỗi thư mục gồm:</p><ul>
-<li><code>01_nguon/</code>: dữ liệu tải về, giữ nguyên bản (<code>.pdf</code> là bản in trang nguồn để đối chiếu);</li>
-<li><code>03_text_sach/han.txt</code>, <code>viet.txt</code>: văn bản Hán và Việt đã trích xuất, làm sạch;</li>
-<li><code>04_dong_hang/HCB_xx_parallel.tsv</code>, <code>.xlsx</code>: kết quả dóng hàng và các sheet thống kê, truy vết;</li>
-<li><code>bao_cao.md</code>: số cặp, số dòng, kết quả tự kiểm tra, truy vết, nguồn, công cụ.</li></ul>
-<p style='text-align:left'>Mã nguồn chương trình, cấu hình và lịch sử hiệu đính ở repo GitHub của nhóm (<code>24122039Kien/NLP-GK-24TNT</code>).</p></body></html>
+<h1>BÁO CÁO ĐỒ ÁN GIỮA KỲ – DÓNG HÀNG HÁN–VIỆT, ĐỀ TÀI CV02</h1>
+<p class='sub'>Thành viên: <span style='white-space:nowrap'>Phạm Hoàng Hải Đăng (24122030)</span>, <span style='white-space:nowrap'>Phan Nguyễn Gia Huy (nhóm trưởng) (24122035)</span>, <span style='white-space:nowrap'>Nguyễn Đỗ Bảo Kiên (24122039)</span>, <span style='white-space:nowrap'>Nguyễn Đức Tài (24122051)</span></p>
+<p class='sub' style='margin-bottom:8pt'>Công cụ: <code>hvalign 0.4.0</code> (nhóm tự viết, Python) · Mã nguồn: github.com/24122039Kien/NLP-GK-24TNT</p>
+<h2>1. Giới thiệu</h2>
+<p><b>Mục tiêu.</b> Xây dựng dữ liệu song ngữ Hán – Việt ở cấp câu/đoạn từ các sử liệu chữ Hán có bản dịch tiếng Việt, dùng được cho nghiên cứu xử lý ngôn ngữ (ví dụ huấn luyện, đánh giá dịch máy Hán–Việt), và xây dựng một quy trình bán tự động, tái lập được, có truy vết từ nguồn đến từng cặp câu.</p>
+<p><b>Bài toán được giao.</b> Đề tài CV02 gồm 14 tác phẩm HCB_01 – HCB_14 (bảng ở mục 4). Với mỗi tác phẩm: thu thập bản Hán và bản dịch Việt, trích xuất và làm sạch văn bản, tách câu, dóng hàng thành các cặp Hán–Việt, hiệu đính, rồi bàn giao theo Guideline (TSV + XLSX, văn bản sạch, nguồn, báo cáo).</p>
+<p><b>Phạm vi dữ liệu.</b> Chính sử và thực lục Trung Hoa có nội dung liên quan đến Việt Nam: Sử ký, Hán thư, Hậu Hán thư, Tống sử, Đông Đô sự lược, Tục tư trị thông giám (quyển 1–20), Thanh thực lục (26 quyển), cùng một số văn bản ngắn (Bình An Nam chiếu, Gián phạt Nam Việt thư, Giao Châu ký). Theo trả lời của giảng viên (16/11), chỉ dóng phần có ở cả hai bản; phần chỉ một bản có được bỏ và ghi lại.</p>
+<p><b>Kết quả mong đợi.</b> Tối thiểu 8.000 cặp hợp lệ cho nhóm (2.000 cặp mỗi người); file đúng định dạng bắt buộc của Guideline mục 3; tỷ lệ lỗi ≤ 30% theo Guideline mục 8 (mục tiêu nội bộ ≤ 20%).</p>
+<h2>2. Dữ liệu và công cụ sử dụng</h2>
+<p><b>Dữ liệu đầu vào.</b> 157 tệp văn bản số: wikitext (74), HTML (67), văn bản thuần (16); kèm 80 tệp PDF là bản in trang nguồn để đối chiếu. Nguồn là <b>text số, không phải ảnh hay PDF scan</b>, nên không cần OCR. Bản Hán là chữ phồn thể có dấu câu của người biên tập (trừ HCB_10 chỉ có bản giản thể); bản Việt là bản dịch có chú thích, chữ Hán xen kẽ và năm dương lịch chú thêm.</p>
+<p><b>Nguồn dữ liệu.</b> Bản Hán: sillok.history.go.kr, zh.wikisource.org. Bản Việt: vi.wikisource.org. Mỗi tệp được ghi vào manifest (URL, revid, SHA-256, ngày tải) và giữ nguyên trong <code>01_nguon/</code>.</p>
+<p><b>Công cụ, thư viện, mô hình.</b></p><ul>
+<li><b>hvalign</b>: chương trình Python 3 do nhóm tự viết, gồm dòng lệnh và giao diện web nội bộ để chạy, hiệu đính và bàn giao. Thư viện: thư viện chuẩn của Python, <code>PyYAML</code> (cấu hình), <code>pytest</code> (kiểm thử); đọc/ghi <code>.xlsx</code> bằng mô-đun tự viết theo chuẩn OOXML.</li>
+<li><b>Mô hình dóng hàng</b>: thuật toán thống kê, không dùng mô hình học máy: quy hoạch động với chi phí độ dài Gale–Church, kết hợp <i>mốc</i> can chi (丙申 ↔ Bính Thân) và tên riêng Hán ↔ âm Hán Việt (từ điển tự thu từ chính bản dịch).</li>
+<li>Hỗ trợ: Git/GitHub (quản lý phiên bản, lịch sử hiệu đính), Microsoft Edge (in báo cáo PDF).</li></ul>
+<h2>3. Quy trình thực hiện</h2>
+<p class='flow'>Nguồn (01_nguon) → B4 trích xuất → B5 làm sạch (03_text_sach) → B6 tách câu → B7 dóng hàng → hiệu đính (người) → xuất TSV/XLSX, kiểm định, báo cáo</p><ol>
+<li><b>Thu thập, kiểm kê nguồn</b> (Guideline bước 1–3): xác nhận hai bản cùng tác phẩm và cùng phạm vi (quyển, mục); tải bằng script có ghi manifest.</li>
+<li><b>Trích xuất</b> (bước 4): tự nhận dạng định dạng, đọc wikitext/HTML/txt về các khối có mã truy vết (tác phẩm/quyển/bản/mục/đoạn).</li>
+<li><b>Làm sạch</b> (bước 5): luật tự động R01–R13 (bỏ chú thích &lt;ref&gt; và chỉ mục [1], chú nhỏ, chữ Hán xen trong bản Việt, năm dương lịch chú thêm, dòng tiêu đề, phần chỉ một bản có, chuẩn hóa dấu câu, khoảng trắng). Lỗi của bản số hóa không sửa được bằng luật chung thì khai báo từng chỗ: R14 sửa chữ, R15 nối dòng; mỗi chỗ ghi <i>trước → sau, lý do</i>.</li>
+<li><b>Tách câu</b> (bước 6): bên Hán theo 。！？；, bên Việt theo . ? ! ; : có xử lý ngoặc kép, viết tắt; tách mịn rồi để bước dóng hàng gộp lại.</li>
+<li><b>Dóng hàng</b> (bước 7): ba tầng mục → đoạn → câu; cho phép 1–1, 1–n, n–1, n–m; cặp nghi ngờ (lệch độ dài, lệch mốc) được gắn cờ để người xem trước.</li>
+<li><b>Hiệu đính – human in the loop</b>: cả nhóm <b>đọc đối chiếu mọi cặp</b> của 14 tác phẩm (6 đợt). Lỗi có tính hệ thống sửa tận gốc bằng cấu hình rồi chạy lại; lỗi lẻ sửa bằng quyết định hiệu đính: chia lại ranh giới, gộp, bỏ cặp hoặc xác nhận có ghi chú; <b>không thêm, bớt hay đổi chữ</b>; mỗi quyết định có lý do.</li>
+<li><b>Xuất và kiểm định</b>: TSV (UTF-8, LF, đúng một tab mỗi dòng), XLSX có sheet <code>DONG_HANG</code> giống TSV; kiểm truy vết; sinh <code>bao_cao.md</code> cho từng tác phẩm.</li></ol>
+<h2>4. Kết quả đạt được</h2>
+<p><b>Khối lượng.</b> <b>11.778 cặp</b> Hán–Việt từ 3.207 dòng (đoạn) Hán và 3.818 dòng Việt của văn bản sạch; mỗi thành viên đều vượt 2.000 cặp.</p>
+<table><tr><th>Thành viên</th><th class='n'>Đăng</th><th class='n'>Huy</th><th class='n'>Kiên</th><th class='n'>Tài</th><th class='n'>Cả nhóm</th></tr><tr><td>Số cặp</td><td class='n'>2.663</td><td class='n'>3.502</td><td class='n'>3.464</td><td class='n'>2.149</td><td class='n'><b>11.778</b></td></tr></table>
+<table><tr><th>Mã</th><th>Tác phẩm</th><th>Thành viên</th><th class='n'>Dòng Hán</th><th class='n'>Dòng Việt</th><th class='n'>Số cặp</th><th class='n'>Sửa nguồn</th><th class='n'>Hiệu đính</th></tr>
+<tr><td>HCB_01</td><td>續資治通鑑 卷1–20 – Tục tư trị thông giám, quyển 1–20</td><td>Đăng, Huy, Kiên, Tài</td><td class='n'>2.641</td><td class='n'>2.842</td><td class='n'>8.093</td><td class='n'>32</td><td class='n'>45</td></tr>
+<tr><td>HCB_02</td><td>平安南詔 – Bình An Nam chiếu</td><td>Tài</td><td class='n'>1</td><td class='n'>17</td><td class='n'>49</td><td class='n'></td><td class='n'></td></tr>
+<tr><td>HCB_03</td><td>東都事略 卷130 附錄八 交趾 – Đông Đô sự lược, quyển 130, Giao Chỉ</td><td>Huy</td><td class='n'>2</td><td class='n'>17</td><td class='n'>59</td><td class='n'></td><td class='n'>2</td></tr>
+<tr><td>HCB_04</td><td>諫伐南越書 – Gián phạt Nam Việt thư</td><td>Kiên</td><td class='n'>8</td><td class='n'>9</td><td class='n'>68</td><td class='n'></td><td class='n'></td></tr>
+<tr><td>HCB_05</td><td>交州記 – Giao Châu ký</td><td>Kiên</td><td class='n'>72</td><td class='n'>74</td><td class='n'>68</td><td class='n'></td><td class='n'>2</td></tr>
+<tr><td>HCB_06</td><td>漢書 卷28 地理志 – Hán thư, Địa lý chí</td><td>Huy</td><td class='n'>164</td><td class='n'>164</td><td class='n'>454</td><td class='n'></td><td class='n'></td></tr>
+<tr><td>HCB_07</td><td>漢書 卷95 – Hán thư, quyển 95</td><td>Kiên</td><td class='n'>44</td><td class='n'>46</td><td class='n'>411</td><td class='n'></td><td class='n'></td></tr>
+<tr><td>HCB_08</td><td>後漢書 卷24 馬援列傳 – Hậu Hán thư, Mã Viện liệt truyện</td><td>Huy</td><td class='n'>66</td><td class='n'>99</td><td class='n'>481</td><td class='n'></td><td class='n'>3</td></tr>
+<tr><td>HCB_09</td><td>後漢書 卷76 循吏列傳 – Hậu Hán thư, Tuần lại liệt truyện</td><td>Huy</td><td class='n'>25</td><td class='n'>25</td><td class='n'>159</td><td class='n'></td><td class='n'></td></tr>
+<tr><td>HCB_10</td><td>後漢書 卷81 獨行列傳 – Hậu Hán thư, Độc hành liệt truyện</td><td>Đăng</td><td class='n'>5</td><td class='n'>5</td><td class='n'>38</td><td class='n'></td><td class='n'></td></tr>
+<tr><td>HCB_11</td><td>後漢書 卷86 – Hậu Hán thư, quyển 86</td><td>Kiên</td><td class='n'>59</td><td class='n'>60</td><td class='n'>499</td><td class='n'>8</td><td class='n'>22</td></tr>
+<tr><td>HCB_12</td><td>史記 卷113 南越列傳 – Sử ký, Nam Việt liệt truyện</td><td>Tài</td><td class='n'>14</td><td class='n'>59</td><td class='n'>149</td><td class='n'>3</td><td class='n'></td></tr>
+<tr><td>HCB_13</td><td>宋史 卷488（交趾） – Tống sử, quyển 488 (Giao Chỉ)</td><td>Kiên</td><td class='n'>25</td><td class='n'>105</td><td class='n'>338</td><td class='n'>1</td><td class='n'>2</td></tr>
+<tr><td>HCB_14</td><td>清實錄 高宗純皇帝實錄 – Thanh thực lục (Cao Tông)</td><td>Đăng, Huy, Kiên, Tài</td><td class='n'>81</td><td class='n'>296</td><td class='n'>912</td><td class='n'>2</td><td class='n'>565</td></tr>
+<tr><th colspan='3'>Tổng</th><th class='n'>3.207</th><th class='n'>3.818</th><th class='n'>11.778</th><th class='n'>46</th><th class='n'>641</th></tr></table>
+<p><b>Kiểu ghép</b> (tính theo câu sau khi tách): 1–1: 10.624 cặp (90,2%); 1–n: 470 (4,0%); n–1: 607 (5,2%); n–m: 77 (0,7%). n–1 tập trung ở HCB_14 (Thanh thực lục dùng dấu 。 cả ở chỗ ngắt nhỏ) và HCB_11 (bản dịch rút gọn).</p>
+<p style='text-align:left'><b>Sản phẩm đầu ra.</b> File nộp gồm <code>report.pdf</code> (báo cáo này) và 14 thư mục <code>CV02_HCB_xx/</code>, mỗi thư mục có: <code>01_nguon/han, viet</code> (nguồn nguyên bản); <code>03_text_sach/han.txt, viet.txt</code>; <code>04_dong_hang/HCB_xx_parallel.tsv</code> và <code>.xlsx</code> (sheet <code>DONG_HANG</code> theo Guideline, thêm các sheet <code>THONG_KE</code>, <code>TRUY_VET</code>, <code>SUA_NGUON</code>, <code>HIEU_DINH</code>, <code>KHONG_DONG</code>); <code>bao_cao.md</code> (số cặp, số dòng, kết quả tự kiểm tra, truy vết, nguồn, công cụ).</p>
+<p><b>Ví dụ minh họa</b> (trích nguyên từ file TSV đã nộp):</p>
+<table><tr><th>Tác phẩm, cặp</th><th>Kiểu</th><th>Hán</th><th>Việt</th></tr>
+<tr><td style='white-space:nowrap'>HCB_01 #2919</td><td>1-1</td><td>是歲，繼容卒，追封定王。</td><td>Năm ấy, Kế Dung mất, truy phong Định vương.</td></tr>
+<tr><td style='white-space:nowrap'>HCB_12 #126</td><td>1-1</td><td>以其故校尉司馬蘇弘得建德，封為海常侯；</td><td>Cựu hiệu úy tư mã là Tô Hoằng bắt được Kiến Đức, phong làm Hải Thường Hầu.</td></tr>
+<tr><td style='white-space:nowrap'>HCB_12 #55</td><td>1-2</td><td>嬰齊其入宿衛在長安時，取邯鄲樛氏女，生子興。</td><td>Khi Anh Tề vào làm Túc vệ ở Trường An, đã cưới người con gái họ Cù ở Hàm Đan. Sinh con tên là Hưng.</td></tr>
+<tr><td style='white-space:nowrap'>HCB_08 #176</td><td>2-1</td><td>馬者甲兵之本。國之大用。</td><td>Ngựa là gốc của giáp binh, là vật dụng lớn của quốc gia.</td></tr>
+<tr><td style='white-space:nowrap'>HCB_14 #620</td><td>3-1</td><td>已另降諭旨。傳諭福康安等矣。</td><td>Đã có chỉ dụ riêng truyền cho Phúc Khang An và các quan hữu trách.</td></tr>
+</table>
+<h2>5. Đánh giá và thảo luận</h2>
+<p><b>Cách đánh giá.</b></p><ul>
+<li><b>Đọc toàn bộ</b> thay cho chấm mẫu: mọi cặp được đọc đối chiếu Hán ↔ Việt theo 7 tiêu chí của Guideline mục 6 (thiếu ý, thừa nội dung, thiếu vế theo mục 7); lỗi tìm thấy được sửa và rà lỗi tương tự trên toàn tác phẩm.</li>
+<li><b>Tỷ lệ lỗi của máy</b> = số cặp máy dóng phải sửa khi đọc / số cặp máy dóng (đo trên kết quả máy sau khi đã chỉnh cấu hình).</li>
+<li><b>Kiểm định tự động</b>: định dạng Guideline (một tab mỗi dòng, không vế rỗng, không BOM/CR, XLSX khớp TSV, không ô gộp/công thức) và <b>truy vết</b>: mỗi vế của TSV phải là đoạn liên tục của <code>03_text_sach</code>, đúng thứ tự; phần văn bản sạch không vào TSV phải có lý do.</li>
+<li><b>Tái lập</b>: chạy lại toàn bộ trên bản sao sạch của repo, so từng byte với bản nộp.</li></ul>
+<p><b>Kết quả đánh giá.</b></p><ul>
+<li>Máy dóng 11.818 cặp, phải sửa 634 cặp, tức <b>5,4%</b>. Trừ HCB_14, tỷ lệ là 0,7% (cao nhất HCB_05: 5,7%); riêng HCB_14 là 60,3% (563/934) do máy trượt ranh giới câu, người đã chia lại toàn bộ.</li>
+<li>Sau hiệu đính, mọi lỗi dóng phát hiện khi đọc đều đã sửa; các trường hợp còn giữ (lỗi của người dịch, chữ không xác định) đều có ghi chú. Ngay cả kết quả máy trước hiệu đính cũng dưới mục tiêu 20% ở 13/14 tác phẩm.</li>
+<li>Kiểm định 14/14 tác phẩm đạt; truy vết: <b>11.778/11.778</b> vế Hán và Việt lấy nguyên từ văn bản sạch, 0 đoạn văn bản sạch bị bỏ ngoài TSV; tái lập đúng từng byte (dấu vân tay TSV <code>2ad6dd112d611998</code>).</li></ul>
+<p><b>Những vấn đề gặp phải và nguyên nhân.</b></p>
+<table><tr><th>Vấn đề</th><th>Nguyên nhân</th><th>Cách xử lý</th></tr>
+<tr><td>HCB_14: máy trượt ranh giới nhiều</td><td>Thanh thực lục dùng 。 cả ở chỗ ngắt nhỏ; bản Việt gộp và ngắt câu khác hẳn nên độ dài và mốc không đủ phân biệt</td><td>Đọc từng quyển, chia lại ranh giới (582 quyết định trên cả 14 tác phẩm), không đổi chữ</td></tr>
+<tr><td>HCB_11: bản Việt ngắn hơn bản Hán</td><td>Bản dịch rút gọn, lược nhiều câu</td><td>Gộp n–1/n–m; cột Ghi chú nêu phần bị lược</td></tr>
+<tr><td>Lỗi chữ trong bản số hóa</td><td>Chữ vùng riêng (PUA), chữ bị tách bộ (鹿阝 = 鄜), rác chuyển phồn–giản (乙太 → 以太), mã lỗi chữ ([BD77]錢 → 倓錢)</td><td>Sửa ở bước 5 bằng R14, có lý do; <code>01_nguon</code> giữ nguyên</td></tr>
+<tr><td>Bản Việt có chú thích, chữ Hán xen, năm dương lịch</td><td>Cách trình bày của người dịch</td><td>Luật làm sạch R01–R13</td></tr>
+<tr><td>HCB_12: nhãn (Nam Việt Vương, 太史公曰) bị bỏ</td><td>Nhãn nằm thành dòng riêng nên luật bỏ tiêu đề xóa mất</td><td>Nối vào đầu câu ở bước 5 (R15)</td></tr>
+<tr><td>Bản nộp trước: “Hiệu đính: sửa chữ”, không có truy vết</td><td>Gộp chung chia lại ranh giới với sửa lỗi chữ; ghi chú chỉ nằm trong repo</td><td>Theo nhận xét của giảng viên (30/11): tách nhãn, đưa mọi chỗ sửa chữ lên bước 5, thêm sheet <code>SUA_NGUON</code>, <code>HIEU_DINH</code> và kiểm tra truy vết</td></tr>
+<tr><td>Lỗi dịch của người dịch</td><td>Ví dụ HCB_14: 省河 dịch thành “tỉnh Hà Nội”</td><td>Ghi chú, không sửa lời dịch</td></tr></table>
+<h2>6. Kết luận và hướng phát triển</h2>
+<p><b>Đã hoàn thành.</b></p><ul>
+<li>11.778 cặp Hán–Việt cho 14 tác phẩm, vượt yêu cầu 8.000 cặp; mỗi thành viên trên 2.000 cặp.</li>
+<li>Bộ công cụ hvalign chạy trọn quy trình, tái lập được từ nguồn, có giao diện hiệu đính và kiểm định tự động.</li>
+<li>Mọi cặp đã được người đọc đối chiếu; mọi chỗ sửa nguồn và quyết định hiệu đính đều có truy vết trong bài nộp.</li></ul>
+<p><b>Hạn chế còn tồn tại.</b></p><ul>
+<li>Chưa có lượt chấm mẫu ngẫu nhiên độc lập theo Guideline mục 8; chất lượng cuối dựa trên việc đọc toàn bộ.</li>
+<li>Bộ dóng dựa trên độ dài và mốc nên yếu với bản dịch tái cấu trúc mạnh (HCB_14); trọng số đặt tay, chưa học từ dữ liệu.</li>
+<li>HCB_01: 4 chữ của nguồn không xác định được chữ gốc; HCB_13: 2 chữ dạng ghép [犭+朋], [巾+雇] có ở cả hai bản; giữ nguyên như nguồn. HCB_10: bản Hán giản thể.</li></ul>
+<p><b>Hướng phát triển.</b> Dùng biểu diễn câu đa ngữ (ví dụ LaBSE với Vecalign/BertAlign) cho văn bản tái cấu trúc mạnh; học trọng số chi phí từ 11.778 cặp đã hiệu đính; mở rộng từ điển tên riêng, chức danh, địa danh; bổ sung chấm mẫu chéo giữa các thành viên; mở rộng sang nguồn ảnh/PDF scan với OCR.</p>
+</body></html>
