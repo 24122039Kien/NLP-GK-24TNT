@@ -1,6 +1,6 @@
 # Báo cáo tự sinh – HCB_03
 
-Ngày: 2026-11-27 · hvalign 0.3.5 · **Trạng thái: dóng tự động, ghi chú tự động**
+Ngày: 2026-11-30 · hvalign 0.4.0 · **Trạng thái: dóng tự động, ghi chú tự động**
 
 ## 1. Số cặp
 
@@ -17,7 +17,7 @@ Tổng: **59** cặp.
 Kiểu ghép: `1-1` 54, `4-1` 2, `2-1` 2, `3-1` 1
 
 - Phạm vi được giao (`config/phan_cong.tsv`): **cả tác phẩm** (Huy); quyển có trong nguồn và đã dóng: 130.
-- Độ phủ: các cặp chứa **100.0%** số chữ Hán và **100.0%** số âm tiết Việt của `03_text_sach` (phần chưa phủ là câu không ghép được hoặc cặp bỏ khi hiệu đính; phần chỉ một bản có đã bị loại trừ từ Bước 5, không tính ở đây).
+- Độ phủ: các cặp chứa **100.0%** số chữ Hán và **100.0%** số âm tiết Việt của `03_text_sach` (phần chưa phủ, nếu có, liệt kê ở sheet `KHONG_DONG`; phần chỉ một bản có đã bị loại trừ từ Bước 5, không tính ở đây).
 
 ## 2. Số dòng văn bản sạch
 
@@ -30,24 +30,45 @@ Kiểu ghép: `1-1` 54, `4-1` 2, `2-1` 2, `3-1` 1
 - Kiểm định định dạng TSV/XLSX: **đạt**
 - Luật làm sạch đã áp dụng: R06_bo_chu_han_trong_viet ×71, R07_bo_nam_duong_lich ×15, R09_sua_ma_chu ×3, R12_loai_tru ×8, R13_cham_cau_thu_cong ×2
 - Loại trừ (không có bản dịch / không phải chính văn): 8 khối – Dòng tên bộ sách / tên quyển / lạc khoản cuối quyển, không phải nội dung (6); Phần chú thích nguồn của trang vi.wikisource, bản Hán không có (2)
-- Câu không ghép được (ghi ở `work/HCB_03/khong_ghep.tsv`, không đưa vào TSV): 0
+- Câu máy không ghép được (sau hiệu đính còn nằm ngoài TSV thì liệt kê ở sheet `KHONG_DONG`): 0
 - Cặp máy gắn cờ: 2 (`lech_moc` 2); người đã xem 0
-- Hiệu đính đã áp: xác nhận đúng 2, sửa chữ 0, gộp 0, bỏ cặp sai 0 (quyết định lưu ở `hieu_dinh/HCB_03__<người>.tsv`)
-- Cảnh báo khi làm sạch: 0 (xem `work/HCB_03/canh_bao.tsv`)
+- Sửa nguồn ở Bước 5: 0 chỗ; hiệu đính: 2 quyết định (chi tiết ở mục 4).
+- Cảnh báo khi làm sạch: 0 (tệp trung gian `work/HCB_03/canh_bao.tsv`, không nộp)
 - Ghi chú tự động (dịch rút gọn, vế Việt thêm diễn giải, câu không được dịch): 2 cặp, ghi ở cột `Ghi chú` của sheet TRUY_VET
 - Phạm vi theo trả lời của giảng viên: chỉ dóng hàng phần có song ngữ; phần chỉ một bản có thì không đưa vào dữ liệu (đã liệt kê ở mục Loại trừ và Câu không ghép được).
 - Tỷ lệ lỗi theo §8 Guideline: chưa chấm mẫu (tuỳ chọn: app → Nâng cao → Chấm mẫu).
 
-## 4. Nguồn tài liệu
+## 4. Truy vết: sửa nguồn và hiệu đính
+
+Nguồn là text số (wikitext/HTML/txt), không OCR, nên không có lỗi nhận dạng chữ. Chuỗi xử lý:
+`01_nguon` (giữ nguyên bản tải về) → Bước 4–5: luật làm sạch tự động R01–R13 và **sửa nguồn có truy vết** R14/R15 → `03_text_sach` → Bước 6–7: tách câu, dóng hàng → **hiệu đính** (người chỉ ghép / chia cặp, không thêm, bớt hay đổi chữ) → `04_dong_hang`.
+
+- Kiểm tra truy vết (tự động, khi kiểm định): **59/59** vế Hán và **59/59** vế Việt là đoạn liên tục của `03_text_sach/han.txt`, `viet.txt`, đúng thứ tự (bỏ qua khoảng trắng): TSV không có chữ nào ngoài text sạch.
+- Đoạn của `03_text_sach` không vào TSV: 0.
+
+### 4.1. Sửa nguồn ở Bước 5 (sheet `SUA_NGUON` của tệp .xlsx)
+
+Không có: `03_text_sach` chỉ qua các luật làm sạch tự động.
+
+### 4.2. Hiệu đính (sheet `HIEU_DINH` của tệp .xlsx: chữ máy dóng → chữ sau hiệu đính của từng cặp)
+
+- Xác nhận đúng, có ghi chú: **2**
+
+| Cặp (số dòng TSV) | Quyển | Người | Loại | Lý do |
+|---|---|---|---|---|
+| #39 | 130 | Huy | xác nhận đúng | Dóng đúng. Bản dịch ghi người đem quân là "Lý Càn Đức", nhưng theo bản Hán chủ ngữ ở đây là Đức Chính (徳政), con Công Uẩn; Càn Đức ở đời sau. |
+| #45 | 130 | Huy | xác nhận đúng | Dóng đúng. Bản dịch gắn hai chữ 𤋮寧 (Hy Ninh) của câu sau vào cuối câu này ("mưu vào cướp Hy Ninh"); đúng ra 𤋮寧八年 là niên hiệu Hy Ninh năm thứ 8 (1075) ở đầu câu sau. |
+
+## 5. Nguồn tài liệu
 
 | Quyển | Bản | Tệp | Định dạng đọc được | Nguồn trực tuyến | revid |
 |---|---|---|---|---|---|
 | 130 | han | `DongDoSuLuoc_q130_han.txt` | wikitext | https://zh.wikisource.org/wiki/東都事略/卷130 |  |
 | 130 | viet | `DongDoSuLuoc_q130_viet.txt` | wikitext | https://vi.wikisource.org/wiki/Biên_dịch:Đông_Đô_sự_lược/Quyển_130 |  |
 
-## 5. Công cụ
+## 6. Công cụ
 
-- `hvalign` 0.3.5 (Lab/GK/hvalign), Python 3.12.6, PyYAML.
+- `hvalign` 0.4.0 (Lab/GK/hvalign), Python 3.12.6, PyYAML.
 - Bước 4: tự nhận dạng định dạng nguồn (wikitext / text thuần / HTML sillok) và chuẩn hóa về một dạng.
 - Bước 7: dóng 3 tầng (mục → đoạn → câu), chi phí Gale–Church + mốc can chi và tên riêng Hán Việt.
 - Cấu hình: `config/project.yaml`, `config/works/HCB_03.yaml`, `config/phan_cong.tsv`.

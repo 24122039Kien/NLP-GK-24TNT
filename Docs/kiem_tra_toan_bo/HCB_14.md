@@ -42,3 +42,9 @@ Sửa thêm ngoài phần chia lại ranh giới:
 - Q1428 cặp "示依北闕誌心親似茲亂命同治命。" gồm 2 câu thơ, vì nguồn Hán thiếu dấu giữa hai câu. Nội dung đúng.
 - Các cặp trùng nhau (欽哉, 特諭, danh sách ban yến…) là công thức lặp thật ở các bài khác nhau.
 - **Bài học:** quyết định `sua` gắn với cặp máy. Nếu sửa code hoặc cấu hình làm máy dóng lại, phải kiểm `khong_khop`; nếu lệch thì xóa quyết định của quyển đó và áp lại tệp khúc (đã gặp ở Q1346 sau bản sửa 0.3.4).
+
+## Cập nhật 30/11 (report8)
+
+- 元閔鶚 (Q1358), 阮光平 (Q1359) chuyển sang R14 `sua_nguon` ở Bước 5 (có truy vết); quyết định 阮光平 đã rút, quyết định Q1358 vẫn chia lại ranh giới.
+- Ghi chú 省河 (Q1410) trước là `sua` không đổi chữ → đổi thành `dung` có ghi chú.
+- 34 tệp khúc có dòng `# ly_do:`; 540 quyết định chia lại ranh giới nhận lý do bằng `cong_cu/ghi_ly_do.py`. Mọi 565 quyết định đều có lý do (sheet `HIEU_DINH`).

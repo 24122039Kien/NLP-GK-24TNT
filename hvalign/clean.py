@@ -1,11 +1,18 @@
-"""Bước 5 – làm sạch text thô bằng bộ luật R01–R12; mọi luật đều ghi log số lần áp dụng.
+"""Bước 5 – làm sạch text thô bằng bộ luật R01–R15; mọi luật đều ghi log số lần áp dụng.
 
 Đầu vào : work/<MA>/02_ocr_tho/{han,viet}/<quyển>.tsv  (text thô Bước 4, không nộp)
 Chấm câu thủ công (R13, khóa cham_cau_thu_cong): bản Hán không có dấu câu thì thay bằng bản đã chấm trong
           resources/cham_cau/, CHỈ khi bỏ hết dấu câu thì hai bản giống hệt nhau từng chữ.
+Sửa nguồn có truy vết (người khai báo trong config/works/<MA>.yaml, mỗi lần áp dụng ghi lại trước → sau + lý do):
+  R14 sua_nguon : sửa đúng một chuỗi chữ của bản số hóa (chữ PUA, chữ bị tách bộ, rác của bộ chuyển phồn/giản,
+                  dấu thừa, lời dịch chú nhỏ còn sót…). Phải khớp ĐÚNG số lần khai báo (so_lan, mặc định 1).
+  R15 noi_dong  : dòng đề mục / dòng tiêu đề mà R08 sẽ bỏ nhưng thực ra là một phần của câu (太史公曰,
+                  "Nam Việt Vương") → nối vào đầu đoạn nội dung kế tiếp cùng quyển, cùng bản.
+  Nhờ vậy mọi thay đổi chữ đều nằm trong 03_text_sach: bước dóng hàng và hiệu đính chỉ ghép/chia text sạch,
+  không thêm, bớt hay đổi chữ nào (kiểm bằng hvalign/truy_vet.py).
 Đầu ra  : <MA>/03_text_sach/han.txt, viet.txt   (mỗi dòng một đoạn, không mã)
           work/<MA>/clean.jsonl                   (cùng nội dung, có mã truy vết)
-          work/<MA>/clean_log.tsv, loai_tru.tsv, canh_bao.tsv
+          work/<MA>/clean_log.tsv, loai_tru.tsv, canh_bao.tsv, sua_nguon.tsv (truy vết R14/R15)
 """
 from __future__ import annotations
 
@@ -30,6 +37,24 @@ _HAN_END_TITLE = re.compile(r"^《[^》]+》卷第?[〇一二三四五六七八�
 _HAN_ASCII_PUNCT = str.maketrans({",": "，", ";": "；", ":": "：", "?": "？", "!": "！",
                                   "(": "（", ")": "）", "︰": "："})
 _CHAR_CODE = re.compile(r"\[[0-9A-F]{4,5}\]|<[^\x00-\x7f<>]{1,6}>")
+SUA_NGUON_HEADER = ["muc", "luat", "quyen", "ngon_ngu", "ma_khoi", "truoc", "sau", "ly_do"]
+_CONTEXT = 12
+
+
+def _rule_applies(rule: dict, lang: str, vol: str) -> bool:
+    return rule.get("lang") == lang and norm_vol(str(rule.get("quyen", ""))) == vol
+
+
+def show_pua(s: str) -> str:
+    """Hiện ký tự vùng riêng (PUA) thành mã [U+XXXX] để người đọc thấy được trong bảng truy vết."""
+    return "".join(f"[U+{ord(c):04X}]" if 0xE000 <= ord(c) <= 0xF8FF else c for c in s)
+
+
+def expected_fixes(wcfg: dict) -> list[tuple[str, int, int]]:
+    """(luật, số thứ tự mục, số lần phải khớp) của mọi mục R14/R15 trong cấu hình – để kiểm định đối chiếu."""
+    out = [("R14", i, int(r.get("so_lan", 1))) for i, r in enumerate(wcfg.get("sua_nguon") or [], start=1)]
+    out += [("R15", i, int(r.get("so_lan", 1))) for i, r in enumerate(wcfg.get("noi_dong") or [], start=1)]
+    return out
 
 
 def load_char_fix() -> dict[str, str]:
@@ -75,6 +100,38 @@ class Cleaner:
         self.punct_used: set[str] = set()
         self.cnt: Counter = Counter()
         self.warnings: list[tuple[str, str, str]] = []
+        self.fixes = wcfg.get("sua_nguon") or []     # R14
+        self.joins = wcfg.get("noi_dong") or []      # R15
+        self.trace: list[list] = []                  # dòng của sua_nguon.tsv
+        self.vol = ""
+
+    def source_fix(self, text: str, lang: str, bid: str) -> str:
+        """R14: sửa đúng chuỗi `tim` thành `thay` trong khối thuộc quyển/bản đã khai báo, ghi truy vết từng lần."""
+        for i, r in enumerate(self.fixes, start=1):
+            if not _rule_applies(r, lang, self.vol):
+                continue
+            tim, thay = str(r["tim"]), str(r.get("thay", ""))
+            start = 0
+            while (j := text.find(tim, start)) >= 0:
+                a, b = max(0, j - _CONTEXT), j + len(tim) + _CONTEXT
+                if lang == "viet":  # bản Việt: ngữ cảnh cắt ở ranh giới từ, không cắt giữa âm tiết
+                    a = text.rfind(" ", 0, a) + 1 if a else 0
+                    b = len(text) if text.find(" ", b) < 0 else text.find(" ", b)
+                before = text[a:b]
+                text = text[:j] + thay + text[j + len(tim):]
+                after = text[a:b - len(tim) + len(thay)]
+                self.trace.append([i, "R14_sua_nguon", self.vol, lang, bid, show_pua(before), show_pua(after),
+                                   r.get("ly_do", "")])
+                self.cnt["R14_sua_nguon"] += 1
+                start = j + len(thay)
+        return text
+
+    def join_rule(self, text: str, lang: str) -> tuple[int, dict] | None:
+        """R15: dòng này có phải dòng cần nối vào đoạn sau không (so với chữ đã bỏ mã chú thích)."""
+        for i, r in enumerate(self.joins, start=1):
+            if _rule_applies(r, lang, self.vol) and re.search(r["regex"], text):
+                return i, r
+        return None
 
     def on(self, rule: str) -> bool:
         return bool(self.rules.get(rule, False))
@@ -136,12 +193,14 @@ class Cleaner:
         return _BARE_CJK.sub(bare, text)
 
     # ---- áp mọi luật cho một khối
-    def clean_block(self, b: dict, lang: str, vol_punctuated: bool) -> str | None:
+    def clean_block(self, b: dict, lang: str, vol_punctuated: bool, keep: bool = False) -> str | None:
+        """keep=True: dòng được R15 giữ lại để nối vào đoạn sau – không áp R08 (bỏ dòng tiêu đề)."""
         text, bid, kind = b["text"], b["id"], b["kind"]
         is_heading = kind.startswith("h")
         if is_heading:
             return strip_markers(text).strip()
-        if self.on("R08_bo_dong_tieu_de"):
+        w0, t0 = len(self.warnings), len(self.trace)
+        if self.on("R08_bo_dong_tieu_de") and not keep:
             if kind == "title" or self._looks_like_title(strip_markers(text), lang, vol_punctuated):
                 self.cnt["R08_bo_dong_tieu_de"] += 1
                 return None
@@ -169,8 +228,6 @@ class Cleaner:
                 if k in text:
                     self.cnt["R09_sua_ma_chu"] += text.count(k)
                     text = text.replace(k, v)
-            for code in _CHAR_CODE.findall(text):
-                self.warnings.append((bid, "R09 mã chữ chưa tra được", code))
         if self.on("R10_chuan_hoa_khoang_trang_dau_cau"):
             text = self._normalize(text, lang)
         if not text:
@@ -182,6 +239,19 @@ class Cleaner:
                 self.punct_used.add(bare)
                 self.cnt["R13_cham_cau_thu_cong"] += 1
                 text = self.punctuated[bare]
+        if self.fixes:
+            text = self.source_fix(text, lang, bid)
+            if not text:
+                self.cnt["rong_sau_lam_sach"] += 1
+                return None
+            if len(self.trace) > t0:  # R14 đã sửa khối này: bỏ cảnh báo về chữ không còn trong khối
+                def still(wr):
+                    det = wr[2].split(": ", 1)[1] if wr[1].startswith("template") and ": " in wr[2] else wr[2]
+                    return not det or det in text
+                self.warnings[w0:] = [x for x in self.warnings[w0:] if still(x)]
+        if self.on("R09_sua_ma_chu"):  # báo sau R14: mã đã được người khôi phục thì không còn là cảnh báo
+            for code in _CHAR_CODE.findall(text):
+                self.warnings.append((bid, "R09 mã chữ chưa tra được", code))
         if lang == "viet" and CJK_RE.search(text):
             self.warnings.append((bid, "bản Việt còn chữ Hán", "".join(CJK_RE.findall(text))[:40]))
         if lang == "han" and LATIN_RE.search(text):
@@ -264,7 +334,9 @@ def run(project, work: str, log=print) -> dict:
             punct = (sum(1 for r in content if ("。" if lang == "han" else ".") in r["text"])
                      > 0.5 * max(1, len(content)))
             before = Counter(cleaner.cnt)
+            cleaner.vol = vol
             heading, tail_excl = "", None
+            pending = None  # R15: (chữ của dòng cần nối, mã dòng, số mục, mục cấu hình)
             for r in raw:
                 if r["kind"].startswith("h"):
                     heading = strip_markers(r["text"])
@@ -275,9 +347,28 @@ def run(project, work: str, log=print) -> dict:
                     if any(x.get("den_het_quyen") and _excluded([x], lang, vol, r, heading) for x in excl_rules):
                         tail_excl = why
                     continue
-                text = cleaner.clean_block(r, lang, punct)
+                join = cleaner.join_rule(strip_markers(r["text"]), lang) if cleaner.joins else None
+                text = cleaner.clean_block(r, lang, punct, keep=bool(join))
+                if join and text:
+                    if pending:
+                        cleaner.warnings.append((r["id"], "R15 hai dòng cần nối đứng liền nhau – chỉ nối dòng sau",
+                                                 pending[0]))
+                    pending = (text, r["id"], *join)
+                    if r["kind"].startswith("h"):  # đề mục vẫn giữ để chia mục khi dóng; chữ thì nối vào đoạn sau
+                        rows_out.append({"id": r["id"], "vol": vol, "lang": lang, "member": member,
+                                         "kind": r["kind"], "sec": r["id"].split("/")[3], "text": text, "flags": []})
+                    continue
                 if text is None:
                     continue
+                if pending and not r["kind"].startswith("h"):
+                    head, hid, i, rule = pending
+                    sep = rule.get("noi_bang", "" if lang == "han" else " ")
+                    joined = head + sep + text
+                    cleaner.trace.append([i, "R15_noi_dong", vol, lang, f"{hid} + {r['id']}",
+                                          show_pua(f"{head} ‖ {text[:_CONTEXT]}"),
+                                          show_pua(joined[:len(head) + len(sep) + _CONTEXT]), rule.get("ly_do", "")])
+                    cleaner.cnt["R15_noi_dong"] += 1
+                    text, pending = joined, None
                 flags = [x.get("co", "rui_ro") for x in risk_rules
                          if x.get("lang", lang) == lang and re.search(x["regex"], text)]
                 sec = r["id"].split("/")[3]
@@ -285,6 +376,9 @@ def run(project, work: str, log=print) -> dict:
                                  "kind": r["kind"], "sec": sec, "text": text, "flags": flags})
                 if not r["kind"].startswith("h") or wcfg.get("van_ban_sach_gom_de_muc"):
                     text_lines[lang].append(text)
+            if pending:
+                cleaner.warnings.append((pending[1], "R15 không có đoạn nội dung nào sau dòng cần nối – KHÔNG nối",
+                                         pending[0]))
             diff = cleaner.cnt - before
             log_rows += [(vol, lang, k, v) for k, v in sorted(diff.items())]
 
@@ -302,6 +396,12 @@ def run(project, work: str, log=print) -> dict:
     write_tsv(scratch / "clean_log.tsv", ["quyen", "ngon_ngu", "luat", "so_lan"], log_rows)
     write_tsv(scratch / "loai_tru.tsv", ["id", "ngon_ngu", "ly_do", "noi_dung"], excluded)
     write_tsv(scratch / "canh_bao.tsv", ["id", "loai", "chi_tiet"], cleaner.warnings)
+    write_tsv(scratch / "sua_nguon.tsv", SUA_NGUON_HEADER, cleaner.trace)
+    got = Counter((row[1][:3], row[0]) for row in cleaner.trace)
+    for luat, i, n in expected_fixes(wcfg):
+        if got[(luat, i)] != n:
+            log(f"  ⚠ B5 {work}: {luat} mục {i} khớp {got[(luat, i)]} lần, cấu hình ghi {n} lần"
+                f" – xem config/works/{work}.yaml")
     log(f"  B5 {work}: han.txt {len(text_lines['han'])} dòng, viet.txt {len(text_lines['viet'])} dòng; "
         f"loại trừ {len(excluded)} khối; {len(cleaner.warnings)} cảnh báo; "
         + ", ".join(f"{k.split('_')[0]}×{v}" for k, v in sorted(cleaner.cnt.items())))

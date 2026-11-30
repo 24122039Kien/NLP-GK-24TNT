@@ -1,3 +1,4 @@
+# ly_do: Máy đặt ranh giới lệch quanh câu 崇嶽無謀勇… ('Sùng Nhạc không có mưu lược…'); dời ranh giới cho từng vế Hán khớp câu Việt (không đổi chữ).
 H: 南漢主始命塹東壕為拒守計，顧諸將無可使者，宮媼梁鸞真薦其養子郭崇岳可用，乃以為招討使，與大將植廷曉統眾六萬屯馬逕，列柵以抗宋師。
 V: Nam Hán chúa mới sai đào hào phía đông để giữ, nhìn quanh các tướng không ai có thể dùng, cung ảo Lương Loan Chân tiến cử nghĩa tử là Quách Sùng Nhạc có thể dùng, bèn cho làm Chiêu thảo sứ, cùng Đại tướng Thực Đình Hiểu lĩnh 60.000 quân đóng ở Mã Kính, dựng trại gỗ chống quân Tống.
 H: 崇嶽無謀勇，惟日禱於鬼神而已。

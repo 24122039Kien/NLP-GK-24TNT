@@ -1,1 +1,2 @@
+# ly_do: Sillok dùng dấu 。 cả ở chỗ ngắt nhỏ, bản Việt ngắt câu khác nên máy trượt 1 vế; người đọc đối chiếu và dời ranh giới để mỗi vế Hán khớp đúng câu Việt (không đổi chữ).
 HB: ○戊子。上幸瀛臺。|朝鮮國正使朴宗岳、副使徐龍輔等六人。

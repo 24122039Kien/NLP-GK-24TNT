@@ -264,12 +264,12 @@ def test_export_note_column_and_validate(tmp_path: Path):
     pr = Project(tmp_path, {"ma_de_tai": "CV02", "mac_dinh": {"cot_ghi_chu": True}})
     sach = tmp_path / "CV02_HCB_99" / "03_text_sach"
     sach.mkdir(parents=True)
-    for lang in ("han", "viet"):
-        (sach / f"{lang}.txt").write_text("x\n", encoding="utf-8")
     sc = tmp_path / "work" / "HCB_99"
     sc.mkdir(parents=True)
     P = [_p(i, "天下大事分久必合合久", "thiên hạ đại sự chia lâu tất hợp hợp lâu tất chia") for i in range(1, 6)]
     P.append(_p(6, "天下大事分久必合合久必分天下大事分久必合合久必分", "Chia rồi hợp.", co=["rut_gon"]))
+    for lang in ("han", "viet"):  # text sạch chứa đúng chữ của các cặp (truy vết 03_text_sach → TSV)
+        (sach / f"{lang}.txt").write_text("".join(p[lang] + "\n" for p in P), encoding="utf-8")
     (sc / "alignment.jsonl").write_text("".join(json.dumps(p, ensure_ascii=False) + "\n" for p in P), encoding="utf-8")
     out = export.run(pr, "HCB_99", log=lambda *a: None)
     rows = read_xlsx(out["xlsx"]).sheets["DONG_HANG"]
@@ -333,3 +333,63 @@ def test_thu_muc_nop_gom_chung(tmp_path):
     assert pr.work_dir("HCB_98") == tmp_path / "Nop_bai" / "CV02_HCB_98"
     assert "HCB_98" in pr.works()
     assert Project(tmp_path, {"ma_de_tai": "CV02"}).work_dir("HCB_98") == tmp_path / "CV02_HCB_98"
+
+
+# ------------------------------------------------------------------ sửa nguồn có truy vết (nhận xét GV 30/11)
+def test_r14_r15_sua_nguon_co_truy_vet(tmp_path: Path):
+    """R14 sửa đúng chuỗi khai báo, R15 nối đề mục vào đoạn sau; mọi lần áp dụng ghi vào sua_nguon.tsv và
+    nằm sẵn trong 03_text_sach. Mục không khớp đúng số lần khai báo thì báo ⚠."""
+    from hvalign import clean, extract
+    from hvalign.config import Project
+    from hvalign.report import read_tsv
+    cfg = {"ma_de_tai": "CV02", "mac_dinh": {
+        "lam_sach": {"R08_bo_dong_tieu_de": True, "R10_chuan_hoa_khoang_trang_dau_cau": True},
+        "sua_nguon": [{"lang": "han", "quyen": "1", "tim": "乙太", "thay": "以太", "ly_do": "rác chuyển mã"},
+                      {"lang": "han", "quyen": "1", "tim": "不存在", "thay": "", "ly_do": "không khớp"}],
+        "noi_dong": [{"lang": "han", "quyen": "1", "regex": "^太史公曰$", "noi_bang": "：", "ly_do": "nhãn"}]}}
+    pr = Project(tmp_path, cfg)
+    wd = tmp_path / "CV02_HCB_99"
+    for lang, name, text in (("han", "書_卷1.wikitext", "== 本紀 ==\n繼恩乙太祖之志。\n== 太史公曰 ==\n尉佗之王。\n"),
+                             ("viet", "Sách_Quyển_1.wikitext",
+                              "== Bản kỷ ==\nKế Ân lấy ý Thái Tổ.\n== Lời bàn ==\nThái Sử Công nói: Đà xưng vương.\n")):
+        (wd / "01_nguon" / lang).mkdir(parents=True)
+        (wd / "01_nguon" / lang / name).write_text(text, encoding="utf-8")
+    logs: list[str] = []
+    extract.run(pr, "HCB_99", log=lambda *a: None)
+    clean.run(pr, "HCB_99", log=lambda *a: logs.append(" ".join(map(str, a))))
+    assert (wd / "03_text_sach" / "han.txt").read_text(encoding="utf-8") == "繼恩以太祖之志。\n太史公曰：尉佗之王。\n"
+    rows = read_tsv(pr.scratch("HCB_99") / "sua_nguon.tsv")
+    assert [(r["luat"], r["muc"]) for r in rows] == [("R14_sua_nguon", "1"), ("R15_noi_dong", "1")]
+    assert "乙太" in rows[0]["truoc"] and "以太" in rows[0]["sau"] and rows[0]["ly_do"] == "rác chuyển mã"
+    assert any("R14 mục 2 khớp 0 lần" in m for m in logs)
+    assert clean.expected_fixes(pr.work_cfg("HCB_99")) == [("R14", 1, 1), ("R14", 2, 1), ("R15", 1, 1)]
+
+
+def test_truy_vet_doi_chieu_va_khoang_ho(tmp_path: Path):
+    """Vế phải là đoạn liên tục của text sạch theo đúng thứ tự; chữ thêm/đổi → 'thieu'; chữ bỏ → khoảng hở,
+    chỉ hợp lệ khi là cặp người bỏ (sai) có lý do."""
+    from hvalign import truy_vet
+    from hvalign.config import Project
+    from hvalign.review import key_of
+    pr = Project(tmp_path, {"ma_de_tai": "CV02"})
+    sach = tmp_path / "s"
+    sach.mkdir()
+    (sach / "han.txt").write_text("甲乙\n丙。\n丁\n", encoding="utf-8")
+    (sach / "viet.txt").write_text("Một hai\nBa.\nBốn\n", encoding="utf-8")
+    ok = [{"han": "甲", "viet": "Một"}, {"han": "乙丙。", "viet": "hai Ba."}, {"han": "丁", "viet": "Bốn"}]
+    dc = truy_vet.doi_chieu(ok, sach)
+    assert dc["han"] == {"thieu": [], "ho": [], "so_ve": 3} and dc["viet"]["ho"] == []
+    added = [{"han": "甲乙", "viet": "Một hai"}, {"han": "丙！", "viet": "Ba."}, {"han": "丁", "viet": "Bốn"}]
+    assert truy_vet.doi_chieu(added, sach)["han"]["thieu"] == [2]
+    dropped = [{"han": "甲乙", "viet": "Một hai"}, {"han": "丁", "viet": "Bốn"}]
+    dc = truy_vet.doi_chieu(dropped, sach)
+    assert dc["han"]["ho"] == [(2, "丙。")] and dc["viet"]["ho"] == [(2, "Ba.")]
+    machine = [_p(1, "甲乙", "Một hai"), _p(2, "丙。", "Ba."), _p(3, "丁", "Bốn")]
+    ho = truy_vet.giai_thich_ho(pr, "HCB_99", dc, machine, {})
+    assert truy_vet.kiem_tra(dc, ho) and all(not r[3] for r in ho)  # bỏ mà không có quyết định → lỗi
+    dec = {key_of(machine[1]): {"quyet_dinh": "sai", "ghi_chu": "đoạn lặp", "gop_voi": "", "nguoi": "A"}}
+    ho = truy_vet.giai_thich_ho(pr, "HCB_99", dc, machine, dec)
+    assert truy_vet.kiem_tra(dc, ho) == [] and "đoạn lặp" in ho[0][3]
+    rows = truy_vet.hieu_dinh(machine, [dict(machine[0], khoa=key_of(machine[0])),
+                                        dict(machine[2], khoa=key_of(machine[2]))], dec, dc)
+    assert [(r["loai"], r["stt"], r["sau_cap"]) for r in rows] == [("bo", "", 1)]

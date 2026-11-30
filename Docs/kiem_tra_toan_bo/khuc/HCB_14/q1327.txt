@@ -1,3 +1,4 @@
+# ly_do: Sillok dùng dấu 。 cả ở chỗ ngắt nhỏ, bản Việt ngắt câu khác nên máy trượt 1 vế; người đọc đối chiếu và dời ranh giới để mỗi vế Hán khớp đúng câu Việt (không đổi chữ).
 H: ○御製安南記事文曰、
 V: Bài văn ngự chế Ký sự An Nam dịch như sau:
 H: 安南雖南瀛小邦耶。然亦有民人焉。有社稷焉。且奉本朝正朔。稱外藩者百餘年。

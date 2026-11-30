@@ -1,1 +1,2 @@
+# ly_do: Máy đặt ranh giới lệch ở chỗ 昉愕然 ('Phưởng kinh ngạc…'); dời ranh giới cho từng vế Hán khớp câu Việt (không đổi chữ).
 HB: 昉前在翰林猶然，及是有白事者，遂拜堂上，更展敘中外，無復曩日之禮，|昉愕然。詢於同列，則雲如此承襲數年矣，莫詰其故也。

@@ -89,8 +89,10 @@ def notes_for(project, work: str, pairs: list[dict], idx: AnchorIndex | None = N
         except OSError:
             idx = None
     c = ratio_base(pairs)
-    # ghi chú do người viết khi hiệu đính (nêu cụ thể phần bị lược) thay cho ghi chú máy đoán theo độ dài
-    notes = [p.get("ghi_chu_hd") or pair_note(p, c, idx) for p in pairs]
+    # ghi chú do người viết khi xác nhận / gộp cặp (nêu cụ thể phần bị lược…) thay cho ghi chú máy đoán theo độ dài.
+    # Lý do chia lại ranh giới (`sua`) là lý do thao tác, không phải ghi chú nội dung: nằm ở cột "Lý do hiệu đính"
+    # của TRUY_VET và sheet HIEU_DINH.
+    notes = [(p.get("ghi_chu_hd") if p.get("hd") in ("dung", "gop") else "") or pair_note(p, c, idx) for p in pairs]
     # câu không ghép được → ghi vào cặp đứng ngay trước (mã câu cùng tác phẩm so sánh được theo thứ tự chữ)
     last = {lang: [p[f"{lang}_ids"][-1] for p in pairs] for lang in ("han", "viet")}
     for uid, lang, text in _unpaired(project.scratch(work) / "khong_ghep.tsv"):

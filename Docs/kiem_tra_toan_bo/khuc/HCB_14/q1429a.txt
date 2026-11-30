@@ -1,1 +1,2 @@
+# ly_do: Sillok dùng dấu 。 cả ở chỗ ngắt nhỏ, bản Việt ngắt câu khác nên máy trượt 1 vế; người đọc đối chiếu và dời ranh giới để mỗi vế Hán khớp đúng câu Việt (không đổi chữ).
 HB: 自應免其赴京。以昭體恤。|但該國既已備貢遣使前來。茲又令其中途轉回。恐該國王轉生疑懼。

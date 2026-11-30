@@ -1,6 +1,6 @@
 # Hướng dẫn thực hành `hvalign`
 
-**Dành cho:** cả nhóm CV02 (Kiên, Huy, Tài, Đăng). **Phiên bản chương trình:** 0.3.5, ngày 2026-11-27.
+**Dành cho:** cả nhóm CV02 (Kiên, Huy, Tài, Đăng). **Phiên bản chương trình:** 0.4.0, ngày 2026-11-30.
 **Liên quan:** [phan_viec_hvalign.md](phan_viec_hvalign.md) (việc của từng người) · [implementation_plan.md](implementation_plan.md) (thiết kế).
 
 Mọi ví dụ đầu ra trong tài liệu này đều chép từ lần chạy thật trên dữ liệu của nhóm.
@@ -186,7 +186,7 @@ HCB_01/q002/han/s01/p001	para	§春，正月，丙申朔，御崇元殿受朝，
 | `Nop_bai/CV02_<MA>/03_text_sach/han.txt`, `viet.txt` | Text sạch, mỗi dòng một đoạn: không còn chú thích, chữ Hán xen trong bản Việt, năm dương lịch |
 | `work/<MA>/canh_bao.tsv` | **Đọc hết.** Mỗi dòng là một chỗ chương trình không tự quyết được |
 | `work/<MA>/loai_tru.tsv` | Các khối bị loại theo cấu hình, kèm lý do. Kiểm tra không loại nhầm chính văn |
-| `work/<MA>/clean_log.tsv` | Số lần áp dụng từng luật R01–R12 trên từng quyển |
+| `work/<MA>/clean_log.tsv` | Số lần áp dụng từng luật R01–R15 trên từng quyển |
 
 **Ví dụ thật** trong `work/HCB_11/canh_bao.tsv`:
 
@@ -286,7 +286,9 @@ Các điều kiện có thể kết hợp:
 
 ### 5C. Mã chữ lỗi: `[BD77]`, `<曷毛>`, `{{SKchar|…}}`
 
-Thêm dòng vào `resources/char_fix.tsv`. Cột 1 là chuỗi đúng như trong `canh_bao.tsv`, cột 2 là chữ thay vào:
+Mã có quy luật, dùng chung cho nhiều tác phẩm (như `SKchar|…` của bản Tứ khố): thêm dòng vào `resources/char_fix.tsv`. Mã lẻ, tra theo ngữ cảnh từng câu (như `[BD77]錢` → 倓錢 ở HCB_11): dùng R14 `sua_nguon` (mục 5L) để có truy vết trong bài nộp.
+
+Với `resources/char_fix.tsv`: Cột 1 là chuỗi đúng như trong `canh_bao.tsv`, cột 2 là chữ thay vào:
 
 ```
 ma	thay_bang	ghi_chu
@@ -374,6 +376,26 @@ dong_hang:
 
 Mốc tên riêng tự lấy từ dạng "Tên Việt (漢字)" trong bản Việt. Tên nào bản Việt không chú chữ Hán thì thêm vào `resources/han_viet_extra.tsv` (cột `viet`, `han`, `ghi_chu`). Bộ mốc dùng chung cho cả 14 tác phẩm, nên chỉ thêm tên ít gặp, rồi chạy lại cả 14 tác phẩm để so.
 
+### 5L. Sửa lỗi chữ của nguồn có truy vết (R14 `sua_nguon`, R15 `noi_dong`, từ 0.4.0)
+
+Theo nhận xét của giảng viên (30/11), **dóng hàng và hiệu đính không được thêm, bớt hay đổi chữ**. Mọi chỗ cần sửa chữ phải làm ở Bước 5, khai báo trong `config/works/<MA>.yaml`, để chữ đã sửa nằm sẵn trong `03_text_sach` và bài nộp ghi lại từng chỗ (sheet `SUA_NGUON` của `.xlsx`, mục 4.1 của `bao_cao.md`). Tệp trong `01_nguon` vẫn giữ nguyên.
+
+```yaml
+sua_nguon:   # R14: thay đúng chuỗi `tim` bằng `thay` trong quyển/bản đã nêu
+  - {lang: han, quyen: "8", tim: "恩乙太", thay: "恩以太", ly_do: "乙太 là rác của bộ chuyển phồn/giản"}
+  - {lang: viet, quyen: "2", tim: " (Sau đổi gọi là sông Huệ Dân.)", thay: "", ly_do: "Bỏ lời dịch chú nhỏ"}
+  - {lang: han, quyen: "3", tim: "渾\uE4C0鹹、", thay: "渾瑊、", ly_do: "Chữ PUA: bộ 王 + 鹹 = 瑊"}
+noi_dong:    # R15: dòng tiêu đề/đề mục thực ra là đầu câu → nối vào đoạn nội dung kế tiếp
+  - {lang: han, quyen: "113", regex: '^太史公曰$', noi_bang: "：", ly_do: "Bản Việt viết liền 'Thái Sử Công nói:'"}
+```
+
+- `tim` phải khớp **đúng số lần** `so_lan` (mặc định 1) trong quyển đó; lệch thì Bước 5 báo ⚠ và kiểm định báo LỖI. Lấy `tim` từ `03_text_sach`, thêm vài chữ ngữ cảnh cho khỏi trùng.
+- Chữ vùng riêng (PUA) viết bằng `\uXXXX` trong chuỗi ngoặc kép.
+- Đoạn nguồn chép trùng thì bỏ bằng `loai_tru` theo `id` khối, có `ly_do` (xem HCB_01 q5).
+- Sau khi chuyển một chỗ sửa từ bước hiệu đính lên Bước 5: chạy `python -m hvalign run --work HCB_xx`, rồi `cong_cu/rut_thua.py HCB_xx <tên>` để rút các quyết định `sua` không còn cần.
+
+**Kiểm tra truy vết (tự động, khi kiểm định):** mỗi vế của TSV phải là một đoạn liên tục của `03_text_sach`, đúng thứ tự (bỏ qua khoảng trắng). Phần text sạch không vào TSV phải có lý do (câu máy không ghép được, hoặc cặp người bỏ có ghi chú). Sai một trong hai điều thì kiểm định báo LỖI.
+
 ---
 
 ## 6. Hiệu đính
@@ -405,7 +427,7 @@ Mỗi cặp hiện ba thứ: lý do máy nghi ngờ (ví dụ `Chỉ vế Việt
 | `2` | ✗ Sai, bỏ | Hai vế không khớp, không sửa được; cặp bị bỏ khỏi bản xuất |
 | `3` | ⤒ Gộp với cặp trên | Cặp này thực ra là phần tiếp của cặp trên |
 | `4` | ⤓ Gộp với cặp dưới | Cặp này thiếu phần nằm ở cặp dưới |
-| `5` | ✎ Sửa chữ | Cắt bớt hoặc sửa chữ; lưu bằng `Ctrl+Enter` |
+| `5` | ✎ Sửa ranh giới | Dời ranh giới: cắt phần chữ thuộc cặp kề và thêm đúng phần đó vào cặp kề; không thêm, bớt hay đổi chữ (lỗi chữ của nguồn sửa ở mục 5L); lưu bằng `Ctrl+Enter` |
 | `→` / `←` | Bỏ qua / quay lại | |
 | `U` | ↶ Hoàn tác | |
 
@@ -415,7 +437,8 @@ Muốn rà các lỗi giống nhau trên toàn tác phẩm (Guideline §8 yêu c
 - Mỗi thao tác được ghi ngay vào `hieu_dinh/<MA>__<tên bạn>.tsv`. Mỗi người một tệp nên không xung đột git. **Nhớ commit thư mục `hieu_dinh/`.**
 - Quyết định gắn với mã câu, không gắn với số thứ tự cặp. Vì vậy **chạy lại chương trình không mất công hiệu đính.** Nếu sửa cấu hình làm một cặp bị ghép khác đi, quyết định cũ của cặp đó tự bị bỏ qua; dòng xuất sẽ ghi số quyết định không còn khớp.
 - Quyết định được áp mỗi lần xuất. Sau khi xem xong, bấm **Cập nhật bản xuất** (vài giây, không cần chạy lại từ đầu).
-- Sheet `TRUY_VET` trong file Excel có thêm cột `Hiệu đính`. Sheet `THONG_KE` ghi số cặp đã xác nhận, sửa, gộp và bỏ.
+- Bài nộp ghi lại mọi quyết định: sheet `HIEU_DINH` (loại, chữ máy dóng → chữ sau hiệu đính, lý do), cột `Hiệu đính` và `Lý do hiệu đính` của `TRUY_VET`, mục 4.2 của `bao_cao.md`. **Mỗi quyết định nên có lý do** (cột `ghi_chu`); chia lại ranh giới bằng `cong_cu/chia_lai.py` thì lý do lấy từ dòng `# ly_do: …` của tệp khúc.
+- `THONG_KE` tách rõ: chia lại ranh giới (không đổi chữ), bỏ cặp thừa sau khi chia lại, gộp, bỏ cặp, xác nhận đúng; và số chỗ sửa nguồn ở Bước 5.
 
 Ý nghĩa các cờ:
 
@@ -438,8 +461,9 @@ Muốn rà các lỗi giống nhau trên toàn tác phẩm (Guideline §8 yêu c
 CV02_HCB_11/
 ├── 01_nguon/            dữ liệu đã tải/crawl (nguyên bản; .pdf là bản in trang nguồn để đối chiếu)
 ├── 03_text_sach/        han.txt, viet.txt – text Hán và Việt đã trích xuất và làm sạch
-├── 04_dong_hang/        HCB_11_parallel.tsv, HCB_11_parallel.xlsx
-└── bao_cao.md           số cặp, phạm vi và độ phủ, số dòng, kết quả tự kiểm tra, nguồn, công cụ
+├── 04_dong_hang/        HCB_11_parallel.tsv, HCB_11_parallel.xlsx (sheet DONG_HANG, THONG_KE, TRUY_VET,
+│                        SUA_NGUON, HIEU_DINH, KHONG_DONG)
+└── bao_cao.md           số cặp, phạm vi và độ phủ, số dòng, kết quả tự kiểm tra, truy vết, nguồn, công cụ
 ```
 
 Không có `02_ocr_tho`: nguồn là text số, không phải ảnh/PDF scan, nên không có bước OCR. Trong `03_text_sach` chỉ có hai tệp `han.txt` và `viet.txt` do chương trình sinh ra; không đặt thêm tệp text tự làm vào đây.
@@ -453,6 +477,8 @@ python -m hvalign run --work HCB_xx --ban-giao
 ```
 
 Cả hai cách đều áp quyết định hiệu đính, rồi ghi `<MA>_parallel.tsv` và `.xlsx` vào `Nop_bai/CV02_<MA>/04_dong_hang/` (thư mục nộp), và kiểm định ngay tại đó. Báo cáo nộp lấy số liệu từ `work/<MA>/bao_cao.md`.
+
+**Báo cáo tổng quát** `Nop_bai/report.pdf` (theo yêu cầu của giảng viên 30/11): sau khi đã ghi bản nộp của cả 14 tác phẩm, chạy `python Docs/bao_cao_tong_quat/tao_report.py`. Script đọc số liệu từ `Nop_bai/`, ghi `Docs/bao_cao_tong_quat/report.html` rồi in ra PDF bằng Microsoft Edge (headless).
 
 ---
 

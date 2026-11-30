@@ -1,2 +1,3 @@
+# ly_do: Sillok dùng dấu 。 cả ở chỗ ngắt nhỏ, bản Việt ngắt câu khác nên máy trượt 1 vế; người đọc đối chiếu và dời ranh giới để mỗi vế Hán khớp đúng câu Việt (không đổi chữ); đưa vào cặp câu 'Lại dụ rằng:' mà máy để không ghép.
 H: ○又諭曰、福康安奏請廣西撫臣孫永清暫緩陛見一摺。內稱該撫辦理報銷軍需款項。並料理阮光顯出關。及豫備明春阮光平進京之事。一切俱資經理。未便即行啟程入都等語。
 V: Lại dụ rằng: Phúc Khang An tấu xin tuần phủ Quảng Tây là Tôn Vĩnh Thanh tạm hoãn việc vào triều yết kiến, trong tấu nói rằng vị tuần phủ này đang xử lý việc báo tiêu các khoản quân nhu, đồng thời lo liệu việc Nguyễn Quang Hiển xuất quan, và chuẩn bị cho việc Nguyễn Quang Bình vào kinh mùa xuân năm tới, mọi việc đều cần ông ta quản lý, chưa tiện khởi hành vào kinh.

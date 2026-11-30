@@ -2,3 +2,9 @@
 loai_tru:
   - {lang: han, muc: 大理, ly_do: "Bản Việt không dịch mục 大理"}
   - {lang: han, regex: "^校勘記$", den_het_quyen: true, ly_do: "校勘記 – ghi chú hiệu khám, không phải chính văn"}
+# R14 – chú thích chữ Hán bản Việt để sót (R06 không bỏ được vì không đứng ngay sau phần phiên âm), xử lý như
+# 元閔鶚 / 阮光平 ở HCB_14 (nhận xét của giảng viên 30/11: sửa ở Bước 5, có truy vết).
+# Giữ nguyên dạng ghép [犭+朋], [巾+雇]: nguồn Hán và bản Việt đều ghi chữ ngoài bảng mã như vậy.
+sua_nguon:
+  - {lang: viet, quyen: "488", tim: " 安南國王父", thay: "",
+     ly_do: "Bản Việt để sót chú thích chữ Hán 安南國王父 sau 'An Nam quốc vương phụ (cha)' → bỏ chữ Hán"}

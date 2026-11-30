@@ -2,6 +2,12 @@
 
 Mặc định xuất vào work/<MA>/xuat/ (bản xem trước, CHƯA hiệu đính).
 Chỉ khi chạy với --ban-giao mới ghi vào <MA>/04_dong_hang/ (thư mục nộp).
+
+Sheet của .xlsx: DONG_HANG (Hán, Việt – đúng Guideline), THONG_KE, TRUY_VET (mã câu của từng cặp), và ba sheet
+truy vết để người chấm thấy mọi thay đổi mà không cần repo:
+  SUA_NGUON  – chữ sửa ở Bước 5 (R14 sửa nguồn, R15 nối dòng): trước → sau, lý do;
+  HIEU_DINH  – mọi quyết định của người: loại, chữ máy dóng → chữ sau hiệu đính, lý do;
+  KHONG_DONG – phần của 03_text_sach không có trong TSV, và lý do.
 """
 from __future__ import annotations
 
@@ -10,9 +16,10 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from . import __version__
+from . import __version__, truy_vet
+from .clean import expected_fixes
 from .notes import notes_for
-from .review import final_pairs
+from .review import final_pairs, load_decisions, machine_pairs
 from .textutil import CJK_RE, LATIN_RE
 from .xlsxlite import Sheet, read_xlsx, write_xlsx
 
@@ -22,6 +29,20 @@ NOTE = "Ghi chú"
 
 def _clean_cell(s: str) -> str:
     return re.sub(r"[\t\r\n]+", " ", s).strip()
+
+
+def sua_nguon_rows(project, work: str) -> list[dict]:
+    from .report import read_tsv
+    return read_tsv(project.scratch(work) / "sua_nguon.tsv")
+
+
+def trace_data(project, work: str, pairs: list[dict]) -> dict:
+    """Mọi dữ liệu truy vết của một tác phẩm (dùng chung cho xuất, kiểm định và báo cáo)."""
+    machine, decisions = machine_pairs(project, work), load_decisions(project, work)
+    dc = truy_vet.doi_chieu(pairs, project.work_dir(work) / "03_text_sach")
+    ho = truy_vet.giai_thich_ho(project, work, dc, machine, decisions)
+    return {"dc": dc, "ho": ho, "hd": truy_vet.hieu_dinh(machine, pairs, decisions, dc),
+            "sua": sua_nguon_rows(project, work), "loi": truy_vet.kiem_tra(dc, ho)}
 
 
 def out_dir(project, work: str, deliver: bool) -> Path:
@@ -44,6 +65,9 @@ def run(project, work: str, deliver: bool = False, log=print) -> dict:
 
     sach = project.work_dir(work) / "03_text_sach"
     n_lines = {lang: sum(1 for _ in open(sach / f"{lang}.txt", encoding="utf-8")) for lang in ("han", "viet")}
+    tv = trace_data(project, work, pairs)
+    kinds = Counter(r["loai"] for r in tv["hd"])
+    found = {lang: tv["dc"][lang]["so_ve"] - len(tv["dc"][lang]["thieu"]) for lang in ("han", "viet")}
     by_member = Counter(p["member"] for p in pairs)
     by_vol = Counter((p["vol"], p["member"]) for p in pairs)
     by_kind = Counter(p["kieu"] for p in pairs)
@@ -52,9 +76,18 @@ def run(project, work: str, deliver: bool = False, log=print) -> dict:
              ["Số dòng han.txt", n_lines["han"], "03_text_sach/han.txt"],
              ["Số dòng viet.txt", n_lines["viet"], "03_text_sach/viet.txt"],
              ["Công cụ", f"hvalign {__version__}", "Lab/GK/hvalign"],
-             ["Hiệu đính: xác nhận đúng", hd["dung"], "hieu_dinh/<MA>__<người>.tsv"],
-             ["Hiệu đính: sửa chữ", hd["sua"], ""], ["Hiệu đính: gộp cặp", hd["gop"], ""],
-             ["Hiệu đính: bỏ cặp sai", hd["sai"], ""],
+             ["Sửa nguồn ở Bước 5 (R14 sửa chữ, R15 nối dòng)", len(tv["sua"]),
+              "từng chỗ: sheet SUA_NGUON (trước → sau, lý do)"],
+             ["Hiệu đính: chia lại ranh giới (không đổi chữ)", kinds["ranh_gioi"],
+              "từng cặp: sheet HIEU_DINH (máy dóng → sau hiệu đính, lý do)"],
+             ["Hiệu đính: bỏ cặp thừa sau khi chia lại", kinds["bo_thua"], "nội dung đã dời sang cặp kề"],
+             ["Hiệu đính: gộp cặp", kinds["gop"], ""],
+             ["Hiệu đính: bỏ cặp (nội dung không vào TSV)", kinds["bo"], ""],
+             ["Hiệu đính: xác nhận đúng, có ghi chú", kinds["dung"], ""],
+             ["Vế Hán lấy nguyên từ 03_text_sach", f'{found["han"]}/{len(rows)}',
+              "đoạn liên tục, đúng thứ tự, không thêm/bớt/đổi chữ"],
+             ["Vế Việt lấy nguyên từ 03_text_sach", f'{found["viet"]}/{len(rows)}', ""],
+             ["Đoạn của 03_text_sach không vào TSV", len(tv["ho"]), "sheet KHONG_DONG"],
              ["Cặp có ghi chú tự động", sum(1 for n in notes if n),
               "cột Ghi chú của DONG_HANG" if note_col else "cột Ghi chú của TRUY_VET"], ["", "", ""],
              ["Thành viên", "Số cặp", ""]]
@@ -63,19 +96,37 @@ def run(project, work: str, deliver: bool = False, log=print) -> dict:
     stats += [[v, n, m] for (v, m), n in sorted(by_vol.items(), key=lambda x: (len(x[0][0]), x[0][0]))]
     stats += [["", "", ""], ["Kiểu ghép", "Số cặp", ""]]
     stats += [[k, n, ""] for k, n in by_kind.most_common()]
-    trace = [["STT", "Mã cặp", "Quyển", "Thành viên", "Kiểu", "Chi phí", "Cờ", "Hiệu đính",
+    by_stt = {r["stt"]: r for r in tv["hd"] if r["stt"]}
+    trace = [["STT", "Mã cặp", "Quyển", "Thành viên", "Kiểu", "Chi phí", "Cờ", "Hiệu đính", "Lý do hiệu đính",
               "Mã câu Hán", "Mã câu Việt", NOTE]]
-    trace += [[i, p["pid"], p["vol"], p["member"], p["kieu"], p["chi_phi"], " ".join(p["co"]), p["hd"],
+    trace += [[i, p["pid"], p["vol"], p["member"], p["kieu"], p["chi_phi"], " ".join(p["co"]),
+               truy_vet.LOAI_NGAN[by_stt[i]["loai"]] if i in by_stt else "",
+               by_stt[i]["ly_do"] if i in by_stt else "",
                " ".join(p["han_ids"]), " ".join(p["viet_ids"]), n]
               for i, (p, n) in enumerate(zip(pairs, notes), start=1)]
+    none = "(không có)"
+    sua = [["STT", "Luật", "Quyển", "Bản", "Mã khối", "Trước (ngữ cảnh)", "Sau (ngữ cảnh)", "Lý do"]]
+    sua += [[i, truy_vet.TEN_LUAT.get(r["luat"], r["luat"]), r["quyen"], "Hán" if r["ngon_ngu"] == "han" else "Việt", r["ma_khoi"], r["truoc"],
+             r["sau"], r["ly_do"]] for i, r in enumerate(tv["sua"], start=1)] or [["", none, "", "", "", "", "", ""]]
+    hdr = [["STT cặp", "Quyển", "Thành viên", "Người hiệu đính", "Loại", "Hán (máy dóng)", "Việt (máy dóng)",
+            "Hán (sau hiệu đính)", "Việt (sau hiệu đính)", "Lý do"]]
+    hdr += [[r["stt"] or f'bỏ (sau cặp {r["sau_cap"]})', r["vol"], r["member"], r["nguoi"],
+             truy_vet.LOAI[r["loai"]], _clean_cell(r["han_truoc"]), _clean_cell(r["viet_truoc"]),
+             _clean_cell(r["han_sau"]), _clean_cell(r["viet_sau"]), r["ly_do"]] for r in tv["hd"]] \
+        or [["", "", "", "", none, "", "", "", "", ""]]
+    kd = [["Bản", "Trước cặp số", "Nội dung của 03_text_sach không có trong TSV", "Lý do"]]
+    kd += [[a, b, c, d or "CHƯA GIẢI THÍCH (lỗi)"] for a, b, c, d in tv["ho"]] or [["", "", none, ""]]
     xlsx = od / f"{work}_parallel.xlsx"
     if note_col:
         main = Sheet("DONG_HANG", [HEADER + [NOTE]] + [r + [n] for r, n in zip(rows, notes)], [70, 90, 45],
                      wrap=True)
     else:
         main = Sheet("DONG_HANG", [HEADER] + rows, [70, 90], wrap=True)
-    write_xlsx(xlsx, [main, Sheet("THONG_KE", stats, [22, 16, 30]),
-                      Sheet("TRUY_VET", trace, [7, 14, 7, 11, 6, 8, 18, 9, 40, 40, 50])])
+    write_xlsx(xlsx, [main, Sheet("THONG_KE", stats, [42, 16, 50]),
+                      Sheet("TRUY_VET", trace, [7, 14, 7, 11, 6, 8, 18, 18, 40, 40, 40, 50]),
+                      Sheet("SUA_NGUON", sua, [6, 14, 7, 6, 30, 40, 40, 60], wrap=True),
+                      Sheet("HIEU_DINH", hdr, [12, 7, 11, 11, 30, 45, 55, 45, 55, 50], wrap=True),
+                      Sheet("KHONG_DONG", kd, [6, 10, 80, 50], wrap=True)])
 
     where = "04_dong_hang (BÀN GIAO)" if deliver else f"work/{work}/xuat (xem trước)"
     done = hd["dung"] + hd["sua"] + hd["gop"] + hd["sai"]
@@ -137,6 +188,13 @@ def validate(project, work: str, deliver: bool = False, log=print) -> tuple[list
             errs.append(f"XLSX có {wb.formulas['DONG_HANG']} ô công thức")
         if wb.merged.get("DONG_HANG"):
             errs.append("XLSX có ô bị gộp")
+    dc = truy_vet.doi_chieu([{"han": h, "viet": v} for h, v in rows], project.work_dir(work) / "03_text_sach")
+    ho = truy_vet.giai_thich_ho(project, work, dc, machine_pairs(project, work), load_decisions(project, work))
+    errs += [f"truy vết: {e}" for e in truy_vet.kiem_tra(dc, ho)]
+    got = Counter((r["luat"][:3], int(r["muc"])) for r in sua_nguon_rows(project, work))
+    for luat, i, n in expected_fixes(project.work_cfg(work)):
+        if got[(luat, i)] != n:
+            errs.append(f"{luat} mục {i} (config/works/{work}.yaml) khớp {got[(luat, i)]} lần, khai báo {n} lần")
     viet_cjk = sum(1 for _, v in rows if CJK_RE.search(v))
     han_latin = sum(1 for h, _ in rows if LATIN_RE.search(h))
     dup = sum(n - 1 for n in Counter(map(tuple, rows)).values() if n > 1)

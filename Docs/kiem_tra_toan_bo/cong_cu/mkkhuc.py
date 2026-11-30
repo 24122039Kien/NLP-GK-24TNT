@@ -19,5 +19,5 @@ def cut(text, marks):
 H = cut(" ".join(p["han"] for p in P).replace(" ", ""), hm)
 V = cut(" ".join(p["viet"] for p in P), vm)
 with open(out, "w", encoding="utf-8", newline="\n") as f:
-    f.write(f"# {note}\nHB: {'|'.join(H)}\nVB: {'|'.join(V)}\n")
+    f.write(f"# ly_do: {note}\nHB: {'|'.join(H)}\nVB: {'|'.join(V)}\n")
 for h, v in zip(H, V): print("H:", h, "\nV:", v)

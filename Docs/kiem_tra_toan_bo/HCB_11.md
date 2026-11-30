@@ -27,3 +27,7 @@ Ba quyết định cũ bị đổi mã câu nên đã được ghi lại theo m�
 
 - Phần thơ Bạch Lang (三章): mỗi câu Hán gồm phần nghĩa và phần phiên âm, ứng với dạng "nghĩa (phiên âm)" bên Việt. Các cặp 2-1 ở đây là đúng.
 - Cờ `rut_gon` / `lech_do_dai` ở phần lời tâu của Lý Cố và Trình Bao là đúng thực tế: bản Việt rút gọn, đã có ghi chú.
+
+## Cập nhật 30/11 – khôi phục mã lỗi chữ (report8)
+
+6 mã lỗi chữ có sẵn trong nguồn được khôi phục bằng R14 `sua_nguon` (có truy vết, sheet `SUA_NGUON`), theo văn bản chuẩn Hậu Hán thư 卷86 và đối chiếu lời dịch: [BD77]錢 → 倓錢 ("nộp tiền chuộc chết"), [B258]楚 → 箠楚 ("đánh đập"), [E8E6]桹 → 桄桹 ("cây Quang Lang"; mã theo GBK cũng là 桄), [CF3D]楡 → 楪楡 ("Diệp Du"), <曷毛> → 毼, <名頁> → 頟 ("Long Ngạch hầu"). Bỏ 2 mã bản Việt chép theo trong ngoặc. Hết cảnh báo chữ Latin ở vế Hán; số cặp không đổi (499).

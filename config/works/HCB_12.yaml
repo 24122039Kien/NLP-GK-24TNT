@@ -6,3 +6,12 @@ loai_tru:
   - {lang: viet, loai: item, regex: '^(Sách ẩn|Tập giải|Chính nghĩa)[ :(]', ly_do: "Lời chú Tam gia chú – bản Hán không có"}
 dong_hang:
   tang2_max: 20        # một đoạn Hán dài ứng với nhiều đoạn Việt ngắn
+# R15 – nhãn bị tách thành dòng riêng nên R08 bỏ, nhưng thực ra là phần đầu câu ở bản bên kia → nối vào đoạn sau
+# (thay cho 3 quyết định `sua` cũ đã thêm chữ ở bước hiệu đính; nhận xét của giảng viên 30/11).
+noi_dong:
+  - {lang: viet, quyen: "113", regex: '^Nam Việt Vương \(南越王\)$',
+     ly_do: "Bản Việt tách 'Nam Việt Vương' (南越王) thành dòng riêng; bản Hán viết liền 南越王尉佗者 → nối vào câu đầu"}
+  - {lang: han, quyen: "113", regex: '^太史公曰$', noi_bang: "：",
+     ly_do: "Bản Hán để 太史公曰 thành đề mục; bản Việt viết liền 'Thái Sử Công nói:' trong câu → nối vào đoạn sau"}
+  - {lang: han, quyen: "113", regex: '^索隱述贊$', noi_bang: "：",
+     ly_do: "Bản Hán để 索隱述贊 thành đề mục; bản Việt viết liền 'Sách Ẩn thuật tán:' trong câu → nối vào đoạn sau"}

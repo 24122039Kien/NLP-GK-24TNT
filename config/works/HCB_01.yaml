@@ -5,3 +5,77 @@ loai_tru:
   # Q1: đoạn tiểu sử Thái Tổ ở đầu bản Việt là bản dịch lời chú nhỏ {{*|帝諱匡胤…}} sau miếu hiệu bên Hán;
   # R04 bỏ mọi lời chú nhỏ bên Hán (như HCB_09 bỏ bản dịch lời chú) → bỏ đoạn dịch tương ứng bên Việt.
   - {lang: viet, id: "HCB_01/q001/viet/s00/p001", ly_do: "Bản dịch lời chú nhỏ {{*|帝諱匡胤…}} – bên Hán đã bỏ lời chú (R04)"}
+  # Q5: nguồn zh 卷005 và vi Quyển 5 đều chép trùng một đoạn hai lần liền nhau (khối p033, p034) → bỏ bản lặp
+  # (Guideline Bước 5: loại dòng trùng). Trước đây bỏ ở bước hiệu đính (`sai`).
+  - {lang: han, id: "HCB_01/q005/han/s02/p034", ly_do: "Đoạn lặp: nguồn zh 卷005 chép trùng đoạn 「戊申，北漢主殂…遼遣使弔祭。」 hai lần liền nhau – bỏ bản thứ hai"}
+  - {lang: viet, id: "HCB_01/q005/viet/s02/p034", ly_do: "Đoạn lặp: nguồn vi Quyển 5 chép trùng đoạn 'Ngày Mậu Thân, Bắc Hán chúa băng…' hai lần liền nhau – bỏ bản thứ hai"}
+
+# R14 – sửa nguồn có truy vết (nhận xét của giảng viên 30/11): lỗi của bản số hóa zh.wikisource và lời dịch chú
+# nhỏ còn sót bên Việt. Trước đây sửa ở bước hiệu đính (`sua`), nay sửa ở Bước 5 để 03_text_sach khớp TSV; mỗi
+# lần áp dụng hiện ở sheet SUA_NGUON và bao_cao.md mục 4.1. `tim` phải khớp đúng 1 lần trong quyển (so_lan).
+# Số # trong ghi chú là số cặp trong TSV lúc sửa.
+sua_nguon:
+  - {lang: viet, quyen: "1", tim: " (Mô bị lưu đày Nhiêu châu, Loan bị giáng làm Phó sứ Tuyên châu, là việc tháng 10 năm trước.)", thay: "",  # #97
+     ly_do: "Bỏ phần trong ngoặc: bản dịch lời chú nhỏ {{*|…}} của bản Hán (bên Hán R04 đã bỏ lời chú)"}
+  - {lang: viet, quyen: "1", tim: "ạ (trước chép là Yểm Triệt Cát, nay sửa lại),", thay: "ạ,",  # #415
+     ly_do: "Bỏ phần trong ngoặc: bản dịch lời chú nhỏ {{*|…}} của bản Hán (bên Hán R04 đã bỏ lời chú)"}
+  - {lang: viet, quyen: "2", tim: " (Sau đổi gọi là sông Huệ Dân.)", thay: "",  # #428
+     ly_do: "Bỏ phần trong ngoặc: bản dịch lời chú nhỏ {{*|…}} của bản Hán (bên Hán R04 đã bỏ lời chú)"}
+  - {lang: viet, quyen: "2", tim: " (Sau đổi gọi là sông Quảng Tế.)", thay: "",  # #444
+     ly_do: "Bỏ phần trong ngoặc: bản dịch lời chú nhỏ {{*|…}} của bản Hán (bên Hán R04 đã bỏ lời chú)"}
+  - {lang: viet, quyen: "2", tim: " (trước chép là Giải Lý, nay sửa) đ", thay: " đ",  # #631
+     ly_do: "Bỏ phần trong ngoặc: bản dịch lời chú nhỏ {{*|…}} của bản Hán (bên Hán R04 đã bỏ lời chú)"}
+  - {lang: viet, quyen: "2", tim: " (Liêu từ trước thời Thái Tổ đã có lễ tế núi. Nghi lễ là đặt vị trí thần trời, thần đất ở phía đông núi Mộc Diệp, quay mặt về hướng nam, dựng một cây làm “quân thụ” ở giữa, phía trước trồng nhiều cây tượng trưng cho triều ban; lại ghép đôi 2 cây làm “thần môn”. Đế, hậu thân hành dâng lễ. Về sau các đời đều làm, để tỏ không bỏ tục cũ.)", thay: "",  # #749
+     ly_do: "Bỏ phần trong ngoặc: bản dịch lời chú nhỏ {{*|…}} của bản Hán (bên Hán R04 đã bỏ lời chú)"}
+  - {lang: han, quyen: "3", tim: "渾\uE4C0鹹、", thay: "渾瑊、",  # #1014
+     ly_do: "Nguồn ghi 渾瑊 bằng {{PUA|…}}鹹 (bộ thủ 王 vùng riêng + 鹹) → chữ 瑊"}
+  - {lang: han, quyen: "3", tim: "不\uE848俞歲", thay: "不踰歲",  # #1027
+     ly_do: "Nguồn ghi 不踰歲 bằng {{PUA|…}}俞 (bộ thủ 足 vùng riêng + 俞) → chữ 踰"}
+  - {lang: han, quyen: "5", tim: "\uE029廝北漢主", thay: "北漢主",  # #1886
+     ly_do: "Bỏ ký tự rác của bản số hóa zh.wikisource (卷005), không có trong bản dịch ([U+E029]廝 đầu đoạn)"}
+  - {lang: han, quyen: "5", tim: "弒其母郭氏。齋", thay: "弒其母郭氏。",  # #1948
+     ly_do: "Bỏ ký tự rác của bản số hóa zh.wikisource (卷005), không có trong bản dịch (齋 cuối đoạn)"}
+  - {lang: han, quyen: "5", tim: "遼主駐黑山東川。齋", thay: "遼主駐黑山東川。",  # #1959
+     ly_do: "Bỏ ký tự rác của bản số hóa zh.wikisource (卷005), không có trong bản dịch (齋 cuối đoạn)"}
+  - {lang: han, quyen: "7", tim: "凡扌晉紳", thay: "凡搢紳",  # #2663
+     ly_do: "Nguồn zh viết 扌晉 (ghép bộ 扌 + 晉) cho chữ 搢 (搢紳) – gộp lại một chữ"}
+  - {lang: han, quyen: "8", tim: "黃衤復，", thay: "黃複，",  # #3315
+     ly_do: "Nguồn zh viết 衤復 (ghép bộ 衤 + 复) cho chữ 複 – gộp lại một chữ"}
+  - {lang: han, quyen: "8", tim: "恩乙太", thay: "恩以太",  # #3386
+     ly_do: "nguồn zh: 乙太 là rác của bộ chuyển phồn/giản (以太→乙太)"}
+  - {lang: han, quyen: "10", tim: "簿钅句校", thay: "簿鉤校",  # #4049
+     ly_do: "Nguồn zh viết 钅句 (ghép bộ 钅 + 句) cho chữ 鉤 (鉤校) – gộp lại một chữ"}
+  - {lang: han, quyen: "12", tim: "沈乙太", thay: "沈以太",  # #4855
+     ly_do: "nguồn zh: 乙太 là rác của bộ chuyển phồn/giản (以太→乙太)"}
+  - {lang: han, quyen: "12", tim: "。。」", thay: "。」",  # #4869
+     ly_do: "nguồn zh thừa một dấu 。 (。。)"}
+  - {lang: han, quyen: "12", tim: "嶮\uE4C1戲，", thay: "嶮巇，",  # #5019
+     ly_do: "chữ PUA của nguồn zh: PUA bộ 山 + 戲 = 巇 (嶮巇)"}
+  - {lang: han, quyen: "13", tim: "位元，", thay: "位，",  # #5373
+     ly_do: "nguồn zh: 備位元 – chữ 元 là rác của bộ chuyển phồn/giản (位→位元)"}
+  - {lang: han, quyen: "13", tim: "圄」，", thay: "圄，",  # #5385
+     ly_do: "nguồn zh thừa dấu 」 sau 囹圄"}
+  - {lang: han, quyen: "14", tim: "五牜字，", thay: "五牸，",  # #5667
+     ly_do: "chữ ghép bộ của nguồn zh: 牜字 = 牸 (bò cái)"}
+  - {lang: han, quyen: "16", tim: "窮\uE3AB妻京", thay: "窮棲京",  # #6179
+     ly_do: "chữ PUA của nguồn zh: PUA bộ 木 + 妻 = 棲 (窮棲)"}
+  - {lang: han, quyen: "16", tim: "俶俶日", thay: "俶日",  # #6288
+     ly_do: "nguồn zh lặp chữ 俶 (錢俶俶日)"}
+  - {lang: han, quyen: "16", tim: "稼\uE402嗇》", thay: "稼穡》",  # #6314
+     ly_do: "chữ PUA của nguồn zh: PUA bộ 禾 + 嗇 = 穡 (稼穡)"}
+  - {lang: han, quyen: "17", tim: "：』今", thay: "：「今",  # #6583
+     ly_do: "nguồn zh dùng nhầm dấu mở 』 thay 「"}
+  - {lang: han, quyen: "18", tim: "楊\uE3FF曆、", thay: "楊礪、",  # #6998
+     ly_do: "chữ PUA của nguồn zh: PUA bộ 石 + 曆 = 礪: tên người 楊礪 (Thôi quan phủ Khai Phong năm 994)"}
+  - {lang: han, quyen: "18", tim: "事，，", thay: "事，",  # #7135
+     ly_do: "nguồn zh thừa một dấu ，"}
+  - {lang: han, quyen: "18", tim: "為鹿阝州", thay: "為鄜州",  # #7157
+     ly_do: "chữ ghép bộ của nguồn zh: 鹿阝 = 鄜 (鄜州)"}
+  - {lang: han, quyen: "19", tim: "糠\uE4B7比，", thay: "糠秕，",  # #7316
+     ly_do: "chữ PUA của nguồn zh: PUA bộ 禾 + 比 = 秕 (糠秕)"}
+  - {lang: han, quyen: "19", tim: "自鹿阝州", thay: "自鄜州",  # #7358
+     ly_do: "chữ ghép bộ của nguồn zh: 鹿阝 = 鄜 (鄜州)"}
+  - {lang: han, quyen: "19", tim: "請扌捲", thay: "請捲",  # #7451
+     ly_do: "chữ ghép bộ của nguồn zh: thừa bộ 扌 trước 捲 (請捲簾)"}
+  - {lang: han, quyen: "19", tim: "乙太", thay: "以太",  # #7657
+     ly_do: "nguồn zh: 乙太 là rác của bộ chuyển phồn/giản (以太→乙太)"}

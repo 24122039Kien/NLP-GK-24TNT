@@ -1,3 +1,4 @@
+# ly_do: Sillok dùng dấu 。 cả ở chỗ ngắt nhỏ, bản Việt ngắt câu khác nên máy trượt 1 vế; người đọc đối chiếu và dời ranh giới để mỗi vế Hán khớp đúng câu Việt (không đổi chữ); câu Việt 'Việc này xem ra có thể kết thúc.' không có trong đoạn Hán này (người dịch lặp từ đoạn trước) → gộp vào cặp trước.
 H: ○又諭、此次阮惠、又遣其親姪阮光顯齎表乞降。情詞較前倍加恭順。自屬出於畏威至誠。
 V: Lại dụ: Lần này Nguyễn Huệ lại sai cháu ruột là Nguyễn Quang Hiển mang biểu xin hàng, lời lẽ càng cung kính hơn trước, thật sự là do kính sợ uy đức mà thành tâm quy phục.
 # Câu Việt "Việc này xem ra có thể kết thúc." không có trong đoạn Hán này (người dịch lặp từ đoạn trước) → gộp vào cặp trước

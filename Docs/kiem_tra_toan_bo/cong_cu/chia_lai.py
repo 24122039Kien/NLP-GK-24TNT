@@ -3,6 +3,8 @@
     python chia_lai.py HCB_14 Huy 2 26 khuc.txt [--thu]
 
 khuc.txt: mỗi cặp đúng là 2 dòng "H: <Hán>" và "V: <Việt>"; dòng trống và dòng '#' bỏ qua.
+  Dòng "# ly_do: …" (hoặc dòng '#' đầu tiên) là lý do, ghi vào cột ghi_chu của mọi quyết định – lý do hiện trong
+  sheet HIEU_DINH và bao_cao.md của bài nộp.
   Hoặc dạng gọn: "HB: <toàn bộ Hán của khúc, '|' ở ranh giới cặp>" và (tùy chọn) "VB: <Việt, '|' ở ranh giới>";
   thiếu VB thì vế Việt giữ nguyên từng cặp cũ (khi đó số đoạn HB phải bằng số cặp cũ).
 Kiểm tra bắt buộc trước khi ghi: nối mọi vế Hán (và mọi vế Việt) của khúc mới phải GIỐNG HỆT khúc cũ
@@ -23,6 +25,8 @@ dry = "--thu" in sys.argv
 P = load_project()
 nows = lambda s: re.sub(r"\s+", "", s)
 
+notes = [l[1:].strip() for l in open(path, encoding="utf-8") if l.lstrip().startswith("#")]
+note = next((n[6:].strip() for n in notes if n.startswith("ly_do:")), notes[0] if notes else "")
 new, cur = [], {}
 for line in open(path, encoding="utf-8"):
     line = line.rstrip("\n")
@@ -93,9 +97,10 @@ for k, fp in enumerate(final[a - 1:b]):
         h, v = new[k]
         if fp["han"] == h and fp["viet"] == v:
             continue
-        review.save_decision(P, w, who, fp["khoa"], "sua", han=h, viet=v)
+        review.save_decision(P, w, who, fp["khoa"], "sua", han=h, viet=v, note=note)
     else:
-        review.save_decision(P, w, who, fp["khoa"], "sai", note="nội dung đã dời vào cặp trước (chia lại ranh giới)")
+        review.save_decision(P, w, who, fp["khoa"], "sai", note="nội dung đã dời vào cặp trước (chia lại ranh giới)"
+                             + (f"; {note}" if note else ""))
     n += 1
 res, st = review.final_pairs(P, w)
 print(f"đã ghi {n} quyết định; {w}: {len(res)} cặp; thống kê {st}")

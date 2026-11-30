@@ -1,1 +1,2 @@
+# ly_do: Sillok dùng dấu 。 cả ở chỗ ngắt nhỏ, bản Việt ngắt câu khác nên máy trượt 1 vế; người đọc đối chiếu và dời ranh giới để mỗi vế Hán khớp đúng câu Việt (không đổi chữ); đưa vào cặp câu 「○庚申。」 mà máy để không ghép.
 HB: ○庚申。上御禮輿。還宮|騎駕鹵簿全設。導迎樂作。並奏萬壽衢歌。

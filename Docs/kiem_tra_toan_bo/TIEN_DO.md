@@ -1,6 +1,6 @@
 # Tiến độ kiểm tra toàn bộ
 
-Cập nhật lần cuối: 2026-11-27. Kế hoạch và quy trình: `CLAUDE.md`, mục 5.
+Cập nhật lần cuối: 2026-11-30. Kế hoạch và quy trình: `CLAUDE.md`, mục 5.
 
 ## Trạng thái các đợt
 
@@ -15,12 +15,20 @@ Cập nhật lần cuối: 2026-11-27. Kế hoạch và quy trình: `CLAUDE.md`,
 
 ## Đang làm
 
-Không có việc dở. **Kiểm tra toàn bộ đã xong cả 6 đợt**: mọi cặp của 14 tác phẩm đã được đọc. Chi tiết HCB_01 ở `Docs/kiem_tra_toan_bo/HCB_01.md`.
+Không có việc dở. **Sửa theo nhận xét của giảng viên 30/11 đã XONG** (report8), đã commit và push.
+
+Nhận xét: (1) HCB_12 `viet.txt` thiếu chữ so với cặp 1; (2) HCB_01 "sửa chữ 74" không rõ, không truy vết, không nên tự sửa nguồn; (3) cần báo cáo tổng quát `Nop_bai/report.pdf`. Người dùng chọn hướng (a): được sửa lỗi bản số hóa nhưng chỉ ở Bước 5 và có truy vết trong bài nộp. Chi tiết: report8; tác phẩm: mục "Cập nhật 30/11" trong HCB_01/11/12/13/14.md.
 
 Nếu sau này sửa code hay cấu hình làm máy dóng lại:
 1. Chạy `python -m hvalign run`.
 2. Kiểm `khong_khop = 0`. Nếu lệch, xóa quyết định của quyển đó và áp lại tệp khúc ở `khuc/`.
 3. Kiểm chứng trên bản sao sạch ở `GK_tam`, rồi bàn giao bằng `GK_tam/deliver_all.py`.
+
+## Mốc sau khi sửa theo nhận xét 30/11 (report8)
+
+- hvalign 0.4.0 (R14 `sua_nguon`, R15 `noi_dong`, kiểm tra truy vết, sheet SUA_NGUON/HIEU_DINH/KHONG_DONG), 14/14 kiểm định ĐẠT, kiểm thử 27/27, dấu vân tay TSV `2ad6dd112d611998`.
+- Truy vết 11.778/11.778 vế lấy nguyên từ `03_text_sach`; 0 đoạn text sạch ngoài TSV; mọi quyết định có lý do; kiểm toán `GK_tam/audit_nop.py` 0 vấn đề; 2 bản sao sạch 70/70 tệp giống từng byte.
+- Số cặp: Kiên 3.464, Huy 3.502, Đăng 2.663, Tài 2.149 (tổng 11.778). HCB_01: 8.093 cặp, 32 sửa nguồn, 45 quyết định.
 
 ## Mốc sau khi gom thư mục nộp vào `Nop_bai/` (27/11)
 

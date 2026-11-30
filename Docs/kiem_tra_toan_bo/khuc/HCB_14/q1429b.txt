@@ -1,1 +1,2 @@
+# ly_do: Sillok dùng dấu 。 cả ở chỗ ngắt nhỏ, bản Việt ngắt câu khác nên máy trượt 1 vế; người đọc đối chiếu và dời ranh giới để mỗi vế Hán khớp đúng câu Việt (không đổi chữ).
 HB: 大皇帝惠愛爾國。至優極渥。|俟爾國王三年釋服後。再遣陪臣來京瞻覲。彼時自當與各外藩使臣。同霑恩賚。

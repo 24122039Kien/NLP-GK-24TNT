@@ -23,3 +23,7 @@
 
 - Lỗi chữ của nguồn Hán, giữ nguyên vì không sửa nguồn: 高後 / 太後 (đúng là 后) ở cặp 15, 17, 64, 97; 嫪後 (đúng là 樛后) ở cặp 148.
 - Bản Việt thêm năm dương lịch và giải thích trong ngoặc, ví dụ "(Nguyên Đỉnh năm thứ 4)", "(Lê đán)"; ghi chú tự động đã nêu.
+
+## Cập nhật 30/11 – nhận xét của giảng viên: `viet.txt` thiếu chữ so với cặp 1 (report8)
+
+3 quyết định `sua` trước đây thêm chữ chỉ ở TSV ("Nam Việt Vương" bên Việt; 太史公曰：, 索隱述贊： bên Hán). Nay dùng R15 `noi_dong` ở Bước 5: dòng nhãn được nối vào đầu đoạn sau, nên `03_text_sach` chứa đủ chữ; máy tự dóng ra đúng 3 cặp đó, 3 quyết định đã rút. TSV giống hệt bản cũ.

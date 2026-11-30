@@ -35,6 +35,7 @@ Ghi tiến độ thường xuyên (sau mỗi khúc cặp đọc xong), không đ
   - User-Agent chung `HanVietAlignStudentProject/1.0 (university NLP course project)`, giãn cách 3 giây, không đưa email hay thông tin cá nhân vào yêu cầu;
   - ghi vào manifest `Docs/nguon_manifest*.tsv`.
 - Tác phẩm của Huy, Tài, Đăng: được tự sửa. Quyết định hiệu đính ghi vào `hieu_dinh/<MA>__<tên người làm>.tsv`.
+- **Không sửa chữ ở bước hiệu đính** (nhận xét của giảng viên 30/11, từ hvalign 0.4.0). Hiệu đính chỉ ghép / chia / bỏ cặp / xác nhận, và **mỗi quyết định phải có lý do** (`ghi_chu`; tệp khúc có dòng `# ly_do:`). Lỗi chữ của bản số hóa sửa ở Bước 5 bằng `sua_nguon` (R14) hoặc `noi_dong` (R15) trong `config/works/<MA>.yaml`, có lý do; đoạn chép trùng bỏ bằng `loai_tru` theo `id`. Kiểm định báo LỖI nếu một vế TSV không phải đoạn liên tục của `03_text_sach`, hoặc có đoạn text sạch bị bỏ mà không rõ lý do.
 - Sửa code trong `hvalign/`:
   1. chạy `python -m pytest -q`;
   2. chạy lại `python -m hvalign run` cho cả 14 tác phẩm;
@@ -63,17 +64,26 @@ Ghi tiến độ thường xuyên (sau mỗi khúc cặp đọc xong), không đ
 Cấu trúc nộp hiện tại (từ hvalign 0.3.1; từ 27/11 cả 14 thư mục nằm chung trong `Nop_bai/`, khóa `thu_muc_nop` trong `config/project.yaml`):
 
 ```
+Nop_bai/report.pdf   báo cáo tổng quát (Docs/bao_cao_tong_quat/tao_report.py; yêu cầu của giảng viên 30/11)
 Nop_bai/CV02_HCB_xx/
 ├── 01_nguon/        dữ liệu đã tải/crawl (.pdf = bản in trang nguồn để đối chiếu, không phải scan)
 ├── 03_text_sach/    CHỈ có han.txt, viet.txt do hvalign sinh ra
-├── 04_dong_hang/    HCB_xx_parallel.tsv, HCB_xx_parallel.xlsx
-└── bao_cao.md
+├── 04_dong_hang/    HCB_xx_parallel.tsv, HCB_xx_parallel.xlsx (sheet DONG_HANG, THONG_KE, TRUY_VET, SUA_NGUON,
+│                    HIEU_DINH, KHONG_DONG)
+└── bao_cao.md       mục 4 = truy vết sửa nguồn và hiệu đính
 ```
 
 - Không có `02_ocr_tho`. Text thô trung gian nằm ở `work/<MA>/02_ocr_tho` và không nộp.
 - Mốc tên riêng cho dóng hàng lấy thẳng từ `01_nguon`, nên mọi máy ra cùng kết quả.
 
 **Đã chốt (người dùng, 27/11): theo Guideline.** Sheet `DONG_HANG`, tiêu đề `Hán`/`Việt`, TSV LF. Không làm theo `example.xlsx` của giảng viên (`Sheet1`, `han`/`vi`, TSV CRLF), vì Guideline là chuẩn.
+
+**Nhận xét sau khi xem toàn bài (30/11)** – "kết quả tốt, có báo cáo chi tiết từng cuốn", cần kiểm tra lại:
+1. HCB_12: `03_text_sach/viet.txt` thiếu chữ so với cặp đầu (hiệu đính đã thêm "Nam Việt Vương" chỉ ở TSV).
+2. HCB_01: thống kê "Hiệu đính: sửa chữ 74" – dữ liệu không OCR thì phải giải thích; không thấy ghi chú cụ thể; **không nên tự sửa nguồn đầu vào, nhất là sửa không truy vết**.
+3. Bổ sung báo cáo tổng quát ngắn (pipeline, tổng số cặp…) → `Nop_bai/report.pdf`.
+
+**Đã chốt (người dùng, 30/11): hướng (a)** – được sửa lỗi của bản số hóa nhưng chỉ ở Bước 5 và có truy vết trong bài nộp (sheet `SUA_NGUON`, `HIEU_DINH`, `bao_cao.md` mục 4); `01_nguon` giữ nguyên. Kết quả: report8.
 
 ## 5. Kiểm tra toàn bộ (người dùng giao ngày 26/11): ĐÃ XONG cả 6 đợt (27/11)
 
@@ -102,8 +112,8 @@ Kiểm **từng tác phẩm, từng quyển, đọc MỌI cặp**, không bỏ c
 **Thứ tự sửa, để chạy lại vẫn ra đúng:**
 
 1. Lỗi có hệ thống trước: lệch cả đoạn, thiếu dấu câu, phần không song ngữ. Sửa tận gốc bằng cấu hình `config/works/<MA>.yaml` (`loai_tru`, `dong_hang`…), chấm câu, hoặc sửa `hvalign`.
-2. **Chỗ nào hvalign không tự dóng chuẩn thì sửa tay cho chính xác** (người dùng yêu cầu 26/11, coi là human in the loop): ranh giới lệch, nhãn hoặc tiêu đề bị bỏ ở một vế (ví dụ 太史公曰 ↔ "Thái Sử Công nói:"), câu thừa hoặc thiếu. Không dừng ở "ghi chú khi đọc". Lỗi chữ của nguồn (ví dụ 高後) không phải lỗi dóng: giữ nguyên.
-3. Sau đó mới sửa từng cặp lẻ bằng `hieu_dinh/<MA>__<người>.tsv` (`gop` / `sai` / `sua` / `dung` / `xoa`). Quyết định gắn với mã câu, nên phải làm **sau** khi cách tách câu đã ổn định.
+2. **Chỗ nào hvalign không tự dóng chuẩn thì sửa tay cho chính xác** (người dùng yêu cầu 26/11, coi là human in the loop): ranh giới lệch, nhãn hoặc tiêu đề bị bỏ ở một vế (ví dụ 太史公曰 ↔ "Thái Sử Công nói:"), câu thừa hoặc thiếu. Không dừng ở "ghi chú khi đọc". Lỗi chữ của nguồn (ví dụ 高後) không phải lỗi dóng: giữ nguyên. Nhãn bị tách thành dòng riêng thì nối bằng `noi_dong` (R15) ở Bước 5, không thêm chữ ở TSV.
+3. Sau đó mới sửa từng cặp lẻ bằng `hieu_dinh/<MA>__<người>.tsv` (`gop` / `sai` / `sua` / `dung` / `xoa`); `sua` chỉ để dời ranh giới, không đổi chữ. Quyết định gắn với mã câu, nên phải làm **sau** khi cách tách câu đã ổn định.
 4. Lỗi đã sửa ở mức chương trình thì thêm kiểm thử vào `tests/`.
 
 **Kiểm chứng trước khi coi một đợt là xong:**
@@ -125,15 +135,15 @@ Sau đó: ghi bản nộp vào `04_dong_hang` + `bao_cao.md`, cập nhật `Docs
 - ~~HCB_14 Q1421, Q1445 lệch ranh giới~~ → đợt 4 đã chia lại toàn bộ HCB_14.
 - Sillok dùng 。 cả ở chỗ ngắt nhỏ: máy hay trượt 1 vế suốt quyển → chia lại bằng `cong_cu/chia_lai.py` (giữ nguyên chữ). Câu Việt không có vế Hán thường là do **thiếu bài sillok cùng ngày** → tải thêm (id `…_<ngày×10>_<số bài>`), đừng bỏ.
 - Quyết định `sua`/`sai` gắn với cặp máy: sửa code/cấu hình làm máy dóng lại thì kiểm `khong_khop`, lệch thì xóa quyết định của quyển đó và áp lại tệp khúc.
-- HCB_01 phần của Kiên là 1.955 cặp (< 2.000 nếu tính riêng HCB_01; tổng của Kiên là 3.463).
+- HCB_01 phần của Kiên là 1.956 cặp (< 2.000 nếu tính riêng HCB_01; tổng của Kiên là 3.464 từ 30/11).
 - HCB_01 (nguồn zh.wikisource), điểm đã gặp ở đợt 5–6:
-  - Chữ ghép bộ: một chữ bị viết thành bộ thủ + chữ khác (扌晉 = 搢, 衤復 = 複, 钅句 = 鉤, 牜字 = 牸, 鹿阝 = 鄜). Sửa bằng `sua`.
+  - Chữ ghép bộ: một chữ bị viết thành bộ thủ + chữ khác (扌晉 = 搢, 衤復 = 複, 钅句 = 鉤, 牜字 = 牸, 鹿阝 = 鄜). Từ 30/11 sửa bằng `sua_nguon` (R14) trong `config/works/HCB_01.yaml`, không bằng `sua`.
   - Chữ PUA `{{PUA|…}}`: bộ thủ ở vùng riêng + phần còn lại của chữ (足 + 俞 = 踰, 山 + 戲 = 巇, 禾 + 嗇 = 穡). Không ghép ra chữ chắc chắn thì để nguyên, ghi `dung` (#5723, #6109, #6625, #6686).
   - Rác do bộ chuyển phồn–giản: 乙太 (= 以太), 位元 (= 位).
   - Cách tìm: regex `[衤礻扌氵亻犭忄阝钅牜糹訁釒飠讠纟饣]` cộng vùng PUA `U+E000–U+F8FF` trên vế Hán, và các cụm 乙太, 位元.
   - Đầu mỗi đời vua: ở q9, tiêu đề đế hiệu nằm trong câu, đặt sau đoạn tiểu sử, làm máy trượt 1 vế. Ở q20, tiêu đề là dòng `== … ==` nên bị bỏ, cặp đầu vẫn đúng.
   - Lỗi dóng hay gặp nhất: một vế Việt ngắn ở ranh giới ("Hoàng đế nổi giận…", "X nói") bị dính sang cặp bên cạnh. Sửa bằng `cong_cu/mkkhuc.py` + `chia_lai.py`.
-- Từ hvalign 0.3.5, `.xlsx` không còn ô "Ngày xuất" (người dùng chốt bỏ 27/11; mẫu `example.xlsx` của GV và Guideline đều không có ô ngày). Chạy lại khác ngày thì `.xlsx` giống hệt từng byte. Chỉ còn dòng ngày trong `bao_cao.md` đổi theo ngày chạy: tác phẩm không sửa thì `git checkout` lại `bao_cao.md`, đừng commit thay đổi chỉ do ngày.
+- Từ hvalign 0.4.0, `bao_cao.md` ghi LF trên mọi máy. Từ 0.3.5, `.xlsx` không còn ô "Ngày xuất" (người dùng chốt bỏ 27/11; mẫu `example.xlsx` của GV và Guideline đều không có ô ngày). Chạy lại khác ngày thì `.xlsx` giống hệt từng byte. Chỉ còn dòng ngày trong `bao_cao.md` đổi theo ngày chạy: tác phẩm không sửa thì `git checkout` lại `bao_cao.md`, đừng commit thay đổi chỉ do ngày.
 
 ## 6. Lệnh hay dùng
 
@@ -143,5 +153,7 @@ python -m hvalign status                    # bảng số cặp theo tác phẩm
 python -m pytest -q                         # kiểm thử
 python -m hvalign app                       # app web cục bộ (cổng 8765)
 ```
+
+Sau khi ghi bản nộp: `python Docs/bao_cao_tong_quat/tao_report.py` để dựng lại `Nop_bai/report.pdf` (số liệu đọc từ `Nop_bai/`, in bằng Edge headless; tệp PDF không giống từng byte giữa các lần in, so `report.html`).
 
 Ghi bản nộp vào repo: dùng `app.build_zip` rồi giải nén chỉ `04_dong_hang` và `bao_cao.md` vào `Nop_bai/CV02_<MA>/` (`GK_tam/deliver_all.py` ghi theo `Project.deliver_root`), hoặc chạy `run --ban-giao` (chỉ ghi `04_dong_hang`).

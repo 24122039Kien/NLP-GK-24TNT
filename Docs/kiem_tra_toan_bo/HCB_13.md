@@ -24,3 +24,8 @@ Nhờ Bước 6 không tách câu sau ':' nữa, máy tự sửa đúng 2 chỗ 
 - Cặp 337: vế Việt có sẵn chữ Hán 安南國王父 trong bản dịch nguồn (kiểm định báo "có chữ Hán ở vế Việt"). Không phải lỗi dóng hàng.
 - Cặp 196: bản dịch tự thêm "Năm thứ 4" ở đầu câu. Vẫn đúng cặp.
 - Các cờ `lech_moc` là báo động giả, do bản dịch ghi tên đầy đủ hoặc dịch nghĩa tên riêng.
+
+## Cập nhật 30/11 (report8)
+
+- Cặp 337: bỏ chữ Hán 安南國王父 bản Việt để sót bằng R14 `sua_nguon` (có truy vết), như 元閔鶚/阮光平 ở HCB_14.
+- Cặp 153, 234: dạng ghép [犭+朋], [巾+雇] có sẵn ở **cả** nguồn Hán lẫn bản Việt (cách zh.wikisource ghi chữ ngoài bảng mã) → giữ nguyên, ghi ở hạn chế của `Nop_bai/report.pdf`.

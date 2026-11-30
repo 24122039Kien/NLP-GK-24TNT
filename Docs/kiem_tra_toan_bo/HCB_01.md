@@ -102,3 +102,9 @@ Hiệu đính ghi ở `hieu_dinh/HCB_01__<người>.tsv`, gồm **81 quyết đ�
 - Lỗi của bản Việt cũng giữ nguyên: thiếu dấu ở vài chữ ("nuoc", "Bon", "duong", #3836–3839), hiểu sai nghĩa (#6072 "ở Phúc Kiến"), phiên âm tên chưa thống nhất.
 - Chữ PUA và chữ ghép bộ được quét bằng regex các bộ thủ đứng riêng `[衤礻扌氵亻犭忄阝钅牜糹訁釒飠讠纟饣]` cộng vùng `U+E000–U+F8FF` trên vế Hán. Chữ rác do bộ chuyển phồn–giản được quét bằng các cụm `乙太`, `位元`, `資訊`, `軟體`, `網路` trên cả 14 tác phẩm: chỉ HCB_01 có.
 - Cảnh báo kiểm định: 13 cặp trùng lặp và 38 câu Hán lặp. Đây là câu lặp thật (帝曰, 不許…) ở các chỗ khác nhau.
+
+## Cập nhật 30/11 – sửa nguồn có truy vết (nhận xét của giảng viên, report8)
+
+- Mọi chỗ sửa chữ trước đây làm bằng `sua` đã chuyển lên Bước 5: **32 mục R14 `sua_nguon`** trong `config/works/HCB_01.yaml` (23 chữ Hán: PUA, chữ tách bộ, 乙太/位元, dấu và chữ lặp; 6 lời dịch chú nhỏ bên Việt; 3 ký tự rác 卷005) và `loai_tru` 2 khối đoạn lặp q5 (p034). Mỗi chỗ hiện ở sheet `SUA_NGUON` và mục 4.1 của `bao_cao.md`.
+- Rút 36 quyết định đã thừa (`cong_cu/rut_thua.py`, dòng `xoa` có lý do). Còn **45 quyết định**: 40 chia lại ranh giới (lý do từ dòng `# ly_do:` của 17 tệp khúc) và 5 `dung` (4 chữ không xác định được, 1 nguồn thiếu chủ ngữ).
+- Cặp #631 cũ (2-2, vì vế Việt còn câu chú "(trước chép là Giải Lý, nay sửa)") nay máy tự tách đúng thành 2 cặp 1-1 → **8.093 cặp**; số # từ #632 trở đi trong các bảng ở trên tăng 1.

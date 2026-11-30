@@ -1,1 +1,2 @@
+# ly_do: Sillok dùng dấu 。 cả ở chỗ ngắt nhỏ, bản Việt ngắt câu khác nên máy trượt 1 vế; người đọc đối chiếu và dời ranh giới để mỗi vế Hán khớp đúng câu Việt (không đổi chữ).
 HB: 是以即降恩綸、封阮光平為安南國王。其貢物亦著賞收。|從此敕諭該國及守土各官。與安南行文。俱改稱為安南國王。不復以國長相稱。

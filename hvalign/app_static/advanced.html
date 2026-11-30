@@ -178,7 +178,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const store = {get:k=>{try{return localStorage.getItem(k)}catch{return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
 let OV = null;               // dữ liệu tổng quan
-const DEC_TEXT = {dung:"Đúng", sai:"Sai – đã bỏ", sua:"Đã sửa chữ", gop:"Gộp với cặp dưới", gop_tren:"Đã gộp vào cặp trên"};
+const DEC_TEXT = {dung:"Đúng", sai:"Sai – đã bỏ", sua:"Đã chia lại ranh giới", gop:"Gộp với cặp dưới", gop_tren:"Đã gộp vào cặp trên"};
 const FLAG_SHORT = {lech_do_dai:"độ dài", lech_moc:"mốc", "n-m":"n–m", rut_gon:"rút gọn"};
 const LABEL_TEXT = {OMISSION:"vế Việt thiếu ý của vế Hán", ADDITION:"vế Việt thêm ý không có ở vế Hán",
   MISSING:"hai vế không phải bản dịch của nhau", RANH_GIOI:"cắt câu sai chỗ (thiếu/thừa nửa câu)"};
@@ -353,7 +353,7 @@ function renderReview(){
      <div class="han">${esc(p.han)}</div><div class="viet">${esc(p.viet)}</div></div></div>` : "";
   const body = HD.editing ? `<div class="pair"><textarea id="ed-han" class="han">${esc(d?.han_sua||x.han)}</textarea>
       <textarea id="ed-viet" class="viet">${esc(d?.viet_sua||x.viet)}</textarea></div>
-      <p class="muted small">Sửa chữ của cặp này (ví dụ cắt bớt nửa câu thừa). Muốn ghép thêm câu từ cặp bên cạnh thì dùng nút Gộp.</p>
+      <p class="muted small">Chỉ dời ranh giới: phần chữ thuộc cặp kề thì cắt ở đây và thêm đúng phần đó vào cặp kề. Không thêm, bớt hay đổi chữ (từ 0.4.0 kiểm định so từng vế với 03_text_sach và báo lỗi truy vết). Lỗi chữ của nguồn thì sửa ở Bước 5: mục <code>sua_nguon</code> trong config/works/&lt;MA&gt;.yaml. Muốn ghép cả câu từ cặp bên cạnh thì dùng nút Gộp.</p>
       <div class="btnrow"><button class="b pri" onclick="saveEdit()">Lưu <kbd>Ctrl+Enter</kbd></button>
       <button class="b" onclick="HD.editing=false;renderReview()">Thôi <kbd>Esc</kbd></button></div>`
     : `<div class="cur-pair"><div class="pair"><div class="han">${esc(x.han)}</div><div class="viet">${esc(x.viet)}</div></div></div>
@@ -364,7 +364,7 @@ function renderReview(){
         <button class="b bad" onclick="decide('sai')" title="Bỏ cặp này khỏi bản xuất">✗ Sai, bỏ<kbd>2</kbd></button>
         <button class="b" onclick="mergeUp()" ${x.prev?"":"disabled"}>⤒ Gộp với cặp trên<kbd>3</kbd></button>
         <button class="b" onclick="decide('gop')" ${x.next?"":"disabled"}>⤓ Gộp với cặp dưới<kbd>4</kbd></button>
-        <button class="b" onclick="HD.editing=true;renderReview()">✎ Sửa chữ<kbd>5</kbd></button>
+        <button class="b" onclick="HD.editing=true;renderReview()">✎ Sửa ranh giới<kbd>5</kbd></button>
         <button class="b" onclick="step(1)">Bỏ qua<kbd>→</kbd></button>
         ${d?`<button class="b" onclick="decide('xoa')">↶ Hoàn tác<kbd>U</kbd></button>`:""}
       </div>`;

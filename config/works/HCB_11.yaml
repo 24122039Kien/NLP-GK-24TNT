@@ -10,3 +10,22 @@ co_rui_ro:
 # Giảng viên (QA 16/11/2026): bản rút gọn vẫn dóng được, nhưng thêm cột "Ghi chú" vào .xlsx để đánh dấu
 # cặp bị lược bỏ / dịch rút gọn và nêu phần bị lược, câu không được dịch. Máy tự viết ghi chú (hvalign/notes.py).
 cot_ghi_chu: true
+# R14 – mã lỗi chữ có sẵn trong nguồn zh.wikisource (không giải được bằng bảng mã Big5/GBK nhất quán). Khôi phục
+# theo văn bản chuẩn Hậu Hán thư 卷86 và đối chiếu lời dịch Việt (Check_Kien.md: "tra bản khác để khôi phục, không xóa").
+sua_nguon:
+  - {lang: han, quyen: "86", tim: "[BD77]錢", thay: "倓錢",
+     ly_do: "Mã lỗi chữ [BD77] của nguồn → 倓 (倓錢 – tiền chuộc tội của người Man; bản Việt: 'nộp tiền chuộc chết')"}
+  - {lang: han, quyen: "86", tim: "[B258]楚", thay: "箠楚",
+     ly_do: "Mã lỗi chữ [B258] của nguồn → 箠 (箠楚 – đánh bằng roi gậy; bản Việt: 'đánh đập')"}
+  - {lang: han, quyen: "86", tim: "[E8E6]桹", thay: "桄桹",
+     ly_do: "Mã lỗi chữ [E8E6] của nguồn → 桄 (桄桹 – cây quang lang; bản Việt: 'cây Quang Lang'; mã E8E6 theo GBK cũng là 桄)"}
+  - {lang: han, quyen: "86", tim: "[CF3D]楡", thay: "楪楡",
+     ly_do: "Mã lỗi chữ [CF3D] của nguồn → 楪 (楪楡 – địa danh Diệp Du; bản Việt: 'Diệp Du')"}
+  - {lang: han, quyen: "86", tim: "<曷毛>", thay: "毼",
+     ly_do: "Chữ ghép <曷毛> của nguồn (曷 + 毛) → 毼 (輕毛毼雞 – gà lông nhẹ)"}
+  - {lang: han, quyen: "86", tim: "<名頁>", thay: "頟",
+     ly_do: "Chữ ghép <名頁> của nguồn → 頟 (龍頟侯 Hàn Tăng; bản Việt: 'Long Ngạch hầu')"}
+  - {lang: viet, quyen: "86", tim: " ([E8E6])", thay: "",
+     ly_do: "Bản Việt chép nguyên mã lỗi chữ [E8E6] của nguồn Hán vào ngoặc sau 'Quang Lang' → bỏ (chữ gốc 桄 đã khôi phục bên Hán)"}
+  - {lang: viet, quyen: "86", tim: " ([CF3D])", thay: "",
+     ly_do: "Bản Việt chép nguyên mã lỗi chữ [CF3D] của nguồn Hán vào ngoặc sau 'Diệp Du' → bỏ (chữ gốc 楪 đã khôi phục bên Hán)"}
